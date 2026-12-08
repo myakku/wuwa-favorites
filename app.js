@@ -1,0 +1,560 @@
+'use strict';
+
+const modes = globalThis.WUWA_MODES;
+const catalog = globalThis.WUWA_CATALOG.characters;
+const byId = new Map(catalog.map(character => [character.id, character]));
+const copy = {
+  ru:{
+    subtitle:'Собери подборку любимых персонажей.', modeLabel:'Раздел коллажа', categoryLabel:'Категории',
+    download:'Скачать PNG', picker:'Выбери персонажа', search:'Поиск по имени',
+    empty:'Никого не найдено.', clear:'Очистить панель',
+    legal:'Неофициальный фан-проект. Персонажи и арты © Kuro Games.',
+    loading:'Загружаем арты…', failed:'Не загрузился арт', error:'Ошибка создания PNG.',
+
+    selected:(n,total)=>'Выбрано ' + n + ' из ' + total, detail:(name,n)=>name + ' · ' + n + ' в каталоге',
+    crop:'Настроить кадр', cropX:'Влево / вправо', cropY:'Вверх / вниз', cropZoom:'Масштаб', cropReset:'Вернуть автокадр',
+
+    preview:'Предпросмотр коллажа', blank:'СВОБОДНО'
+  },
+  en:{
+    subtitle:'Build a collage of your favorite characters.', modeLabel:'Collage mode', categoryLabel:'Categories',
+    download:'Download PNG', picker:'Choose a character', search:'Search by name',
+    empty:'No characters found.', clear:'Clear panel',
+    legal:'Unofficial fan project. Characters and artwork © Kuro Games.',
+    loading:'Loading artwork…', failed:'Artwork unavailable', error:'Could not create the PNG.',
+
+    selected:(n,total)=>n + ' of ' + total + ' selected', detail:(name,n)=>name + ' · ' + n + ' in the catalog',
+    crop:'Adjust framing', cropX:'Left / right', cropY:'Up / down', cropZoom:'Zoom', cropReset:'Reset to auto',
+
+    preview:'Collage preview', blank:'EMPTY'
+  }
+};
+const $ = id => document.getElementById(id);
+const canvas = $('poster');
+const ctx = canvas.getContext('2d');
+const layout = {margin:21,gap:12,top:21,footer:49,radius:31};
+const key = 'wuwa-favorites-v1';
+let saved;
+try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
+let lang = saved?.lang === 'en' ? 'en' : 'ru';
+const savedMode = saved?.mode;
+let mode = Object.hasOwn(modes,savedMode) ? savedMode : 'elements';
+const savedActive = saved?.activeByMode ?? {elements:saved?.active};
+const activeByMode = Object.fromEntries(Object.entries(modes).map(([id,{panels}])=>[
+  id, panels.some(([panel])=>panel===savedActive[id]) ? savedActive[id] : panels[0][0]
+]));
+let active = activeByMode[mode];
+const selection = Object.fromEntries(Object.entries(modes).flatMap(([type,{panels}])=>panels.map(([id,,,,starter])=>{
+  const selected = Object.hasOwn(saved?.selection ?? {},id) ? saved.selection[id] : starter;
+  return [id,belongs(byId.get(selected),type,id) ? selected : null];
+}))); 
+const adjustments = saved?.adjustments && typeof saved.adjustments === 'object' && !Array.isArray(saved.adjustments)
+  ? saved.adjustments : {};
+const cropInputs = ['crop-x','crop-y','crop-zoom'].map($);
+const autoFrame = [0,0,100];
+
+const cropCache = new WeakMap();
+// Face center and width measured on the artwork used in the starter collages.
+const starterFraming = {
+  1107:[.52,.33,.15], 1205:[.46,.33,.15], 1302:[.51,.34,.14],
+  1404:[.35,.30,.15], 1304:[.48,.34,.15], 1603:[.53,.34,.15],
+  1210:[.47,.31,.14], 1509:[.42,.34,.14], 1508:[.57,.36,.15],
+  1505:[.36,.35,.063], 1512:[.50,.34,.16], 1501:[.50,.34,.16],
+  1306:[.54,.35,.13], 1206:[.51,.32,.16], 1507:[.55,.33,.15]
+};
+const imageCache = new Map();
+let paintVersion = 0;
+let ready = false;
+let exporting = false;
+let actionMessage = '';
+let missing = [];
+
+const t = () => copy[lang];
+const panels = () => modes[mode].panels;
+const panelName = id => panels().find(panel=>panel[0]===id)[lang==='ru'?1:2];
+function belongs(character,type,id) {
+  return character?.[type] === id;
+}
+function characterName(character,language = lang) {
+  return character?.[language] ?? '';
+}
+const matchName = value => value.toLocaleLowerCase().normalize('NFKC').replaceAll('ё','е');
+
+function persist() {
+  try { localStorage.setItem(key,JSON.stringify({lang,mode,active,activeByMode,selection,adjustments})); } catch {}
+}
+function cropKey(id) {
+  return id + ':' + selection[id];
+}
+function adjustment(element) {
+  const values = adjustments[cropKey(element)];
+  if (!Array.isArray(values) || values.length !== cropInputs.length) return autoFrame;
+  return values.map((value,index) => {
+    const {min,max} = cropInputs[index];
+    return Number.isFinite(value) ? Math.min(Number(max),Math.max(Number(min),value)) : autoFrame[index];
+  });
+}
+function renderCropControls() {
+  const character = byId.get(selection[active]);
+  $('crop-title').textContent = t().crop + ' · ' + (character ? characterName(character) : panelName(active));
+  $('crop-fields').disabled = !character;
+  const values = adjustment(active);
+  cropInputs.forEach((input,index)=>{input.value=values[index]});
+  $('crop-reset').disabled = values.every((value,index)=>value===autoFrame[index]);
+}
+function imageFrom(src) {
+  if (!imageCache.has(src)) {
+    const promise = new Promise((resolve,reject) => {
+      const img = new Image();
+      const timer = setTimeout(()=>finish(new Error('Timeout')),8000);
+      function finish(error) {
+        clearTimeout(timer);
+        img.onload = img.onerror = null;
+        if (error) reject(error); else resolve(img);
+      }
+      img.onload = ()=>finish();
+      img.onerror = ()=>finish(new Error('Image unavailable'));
+      img.src = src;
+    });
+    imageCache.set(src,promise);
+    promise.catch(()=>imageCache.delete(src));
+  }
+  return imageCache.get(src);
+}
+async function resolveArt(character) {
+  try {
+    const image = await imageFrom(character.art);
+    return {image,face:starterFraming[character.id] ?? inferCrop(image)};
+  } catch {
+    return null;
+  }
+}
+// Locate compact, warm-colored regions within the opaque part of the artwork.
+function faceCandidate(data,w,h,top,bottom,bodyX) {
+  const size = bottom-top;
+  const first = Math.max(0,Math.floor(top-size*.08));
+  const last = Math.min(h-1,Math.ceil(top+size*.66));
+  const mask = new Uint8Array(w*h);
+  const stack = [];
+  for (let y=first;y<=last;y++) for (let x=1;x<w-1;x++) {
+    const i = y*w+x;
+    const [r,g,b,a] = data.subarray(i*4,i*4+4);
+    if (a>220 && r>132 && g>80 && r-g>=9 && r-g<95 && g-b>=2 && g-b<80 &&
+        r-b>21 && r-b<125 && g/r>.61) mask[i]=1;
+  }
+  let best, score=0, runnerUp=0;
+  for (let y=first;y<=last;y++) for (let x=1;x<w-1;x++) {
+    const start = y*w+x;
+    if (!mask[start]) continue;
+    mask[start]=0;
+    stack.push(start);
+    let count=0,minX=x,maxX=x,minY=y,maxY=y;
+    while (stack.length) {
+      const current = stack.pop();
+      const px = current%w, py = Math.floor(current/w);
+      count++;
+      minX=Math.min(minX,px); maxX=Math.max(maxX,px);
+      minY=Math.min(minY,py); maxY=Math.max(maxY,py);
+      for (const neighbor of [current-1,current+1,current-w,current+w]) {
+        if (!mask[neighbor]) continue;
+        mask[neighbor]=0;
+        stack.push(neighbor);
+      }
+    }
+    const width=maxX-minX+1, height=maxY-minY+1;
+    const centerX=(minX+maxX+1)/2, centerY=(minY+maxY+1)/2;
+    const coverage=count/(width*height);
+    if (width<size*.042 || width>size*.35 || height<size*.045 || height>size*.30 ||
+        width/height<.57 || width/height>2.05 || coverage<.32 || centerY>top+size*.59) continue;
+    const rank = Math.exp(-(((centerY-top-size*.26)/(size*.27))**2)) *
+      Math.exp(-(((centerX-bodyX)/(size*.43))**2)) *
+      Math.exp(-(Math.log(height/(size*.12))**2)) * coverage;
+    if (rank>score) {
+      runnerUp=score;
+      score=rank;
+      best=[centerX/w, (centerY-height*.16)/h, width];
+    } else runnerUp=Math.max(runnerUp,rank);
+  }
+  return score>.22 && score>runnerUp*1.12 ? best : null;
+}
+function inferCrop(img) {
+  if (cropCache.has(img)) return cropCache.get(img);
+  const input = document.createElement('canvas');
+  const scale = 256 / Math.max(img.naturalWidth,img.naturalHeight);
+  input.width = Math.max(1,Math.round(img.naturalWidth * scale));
+  input.height = Math.max(1,Math.round(img.naturalHeight * scale));
+  const mask = input.getContext('2d',{willReadFrequently:true});
+  mask.drawImage(img,0,0,input.width,input.height);
+  const {width:w,height:h} = input;
+  const {data} = mask.getImageData(0,0,w,h);
+  const rows = new Array(h).fill(0);
+  for (let y=0;y<h;y++) for (let x=0;x<w;x++) {
+    if (data[(y*w+x)*4+3]>185) rows[y]++;
+  }
+  const peak = Math.max(1,...rows);
+  const top = Math.max(0,rows.findIndex(count=>count>peak*.21));
+  const bottom = Math.max(top+1,rows.findLastIndex(count=>count>peak*.12));
+  const band = Math.max(3,Math.floor((bottom-top)*.09));
+  const focusY = Math.min(h-1,Math.round(top+(bottom-top)*.27));
+  let total=0, weighted=0;
+  for (let y=Math.max(top,focusY-band);y<=Math.min(h-1,focusY+band);y++) {
+    for (let x=0;x<w;x++) {
+      const alpha = data[(y*w+x)*4+3]/255;
+      const weight = alpha**2 * Math.exp(-((x/w-.5)**2)/.045);
+      total += weight;
+      weighted += (x+.5) * weight;
+    }
+  }
+  const bodyX = total ? weighted/total : w*.5;
+  const face = faceCandidate(data,w,h,top,bottom,bodyX);
+  const crop = face
+    ? [face[0],face[1],face[2]/w]
+    : [bodyX/w,(focusY+.5)/h,(bottom-top)*.12/w];
+  cropCache.set(img,crop);
+  return crop;
+}
+function panelBounds(index) {
+  const rows = modes[mode].rows;
+  const row = rows.findIndex((count,i)=>index < rows.slice(0,i+1).reduce((a,b)=>a+b,0));
+  const column = index - rows.slice(0,row).reduce((a,b)=>a+b,0);
+  const step = (canvas.width - 2*layout.margin + layout.gap)/rows[row];
+  const height = (canvas.height - layout.top - layout.footer - layout.gap*(rows.length-1))/rows.length;
+  const x = Math.round(layout.margin + column*step);
+  return {
+    x, y:layout.top + row*(height + layout.gap),
+    width:Math.round(layout.margin + (column+1)*step)-layout.gap-x, height
+  };
+}
+
+function drawPanelStars(index, {x,y,width,height}, color) {
+  let seed = index + 47;
+  const next = () => {
+    seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  ctx.save();
+  ctx.fillStyle = color;
+  for (let i=0;i<28;i++) {
+    const starX = x + 12 + next() * (width-24);
+    const depth = next() ** 1.65;
+    const starY = y + 13 + depth * (height-26);
+    const radius = 1 + next() * 1.5;
+    ctx.globalAlpha = (.38 + next() * .34) * (1-depth*.52);
+    ctx.beginPath();
+    if (i%8===0) {
+      const arm = radius*2.35;
+      ctx.moveTo(starX,starY-arm);
+      ctx.quadraticCurveTo(starX,starY,starX+arm,starY);
+      ctx.quadraticCurveTo(starX,starY,starX,starY+arm);
+      ctx.quadraticCurveTo(starX,starY,starX-arm,starY);
+      ctx.quadraticCurveTo(starX,starY,starX,starY-arm);
+    } else {
+      ctx.arc(starX,starY,radius,0,Math.PI*2);
+    }
+    ctx.fill();
+  }
+  ctx.restore();
+}
+function drawPanel(index, art, icon) {
+  const [id,,,color] = panels()[index];
+  const panel = panelBounds(index);
+  const {x,y,width,height} = panel;
+  const compact = modes[mode].rows.length > 1;
+  const centerX = x+width/2;
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(x,y,width,height,compact ? 20 : layout.radius);
+  ctx.clip();
+  ctx.fillStyle = '#132136';
+  ctx.fillRect(x,y,width,height);
+  const background = ctx.createLinearGradient(0,y,0,y+height);
+  background.addColorStop(0,'#182b4475');
+  background.addColorStop(.20,color+'c4');
+  background.addColorStop(.39,color+'75');
+  background.addColorStop(1,'#10203475');
+  ctx.fillStyle = background;
+  ctx.fillRect(x,y,width,height);
+  drawPanelStars(index,panel,color);
+
+  const character = byId.get(selection[id]);
+  if (art) {
+    const {image,face} = art;
+    const [panX,panY,zoomPercent] = adjustment(id);
+    const [anchorX,anchorY,faceWidth] = face ?? inferCrop(image);
+    const faceScale = width*(compact ? .28 : .46)/(image.naturalWidth*Math.max(.09,faceWidth));
+    const scale = Math.min(height*2.35/image.naturalHeight,faceScale)*zoomPercent/100;
+    const panScale = compact ? .65 : 1;
+    ctx.imageSmoothingQuality='high';
+    ctx.shadowColor='#080f2266';
+    ctx.shadowBlur=18;
+    ctx.drawImage(image,
+      x+width*.5+panX*panScale-image.naturalWidth*scale*anchorX,
+      y+height*.48+panY*panScale-image.naturalHeight*scale*anchorY,
+      image.naturalWidth*scale,image.naturalHeight*scale);
+    ctx.shadowBlur=0;
+  }
+  const fadeStart = y+height*.78;
+  const shade = ctx.createLinearGradient(0,fadeStart,0,y+height);
+  shade.addColorStop(0,'#09162b00');
+  shade.addColorStop(1,'#09162bcc');
+  ctx.fillStyle = shade;
+  ctx.fillRect(x,fadeStart,width,y+height-fadeStart);
+
+  const badgeY = y+height*(compact ? .14 : .178);
+  const radius = Math.min(60,width*.28);
+  if (icon) {
+    ctx.beginPath();
+    ctx.arc(centerX,badgeY,radius+8,0,Math.PI*2);
+    ctx.fillStyle = '#09162bdf';
+    ctx.fill();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    const scale = 2*radius/Math.max(icon.naturalWidth,icon.naturalHeight);
+    const w=icon.naturalWidth*scale, h=icon.naturalHeight*scale;
+    ctx.drawImage(icon,centerX-w/2,badgeY-h/2,w,h);
+  }
+
+  ctx.font = '650 '+(compact ? 19 : 22)+'px system-ui';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const label = panelName(id);
+  const labelWidth = Math.min(width-20,ctx.measureText(label).width+24);
+  const labelY = badgeY+(icon ? radius+36 : 0);
+  ctx.beginPath();
+  ctx.roundRect(centerX-labelWidth/2,labelY-17,labelWidth,34,11);
+  ctx.fillStyle = '#09162be8';
+  ctx.fill();
+  ctx.fillStyle = '#edf6ff';
+  ctx.fillText(label,centerX,labelY,labelWidth-14);
+
+  ctx.font = '600 '+(compact ? 20 : 24)+'px system-ui';
+  const name = characterName(character);
+  ctx.fillText(art ? name : character ? name+' · '+t().failed : t().blank,
+    centerX,y+height-(compact ? 24 : 36),width-24);
+  ctx.restore();
+}
+function updateStatus() {
+  $('download').disabled = !ready || exporting;
+  $('status').textContent = actionMessage ? t()[actionMessage] : !ready ? t().loading :
+    missing.length ? t().failed + ' · ' + missing.map(character=>characterName(character)).join(', ') : '';
+  $('progress').textContent = t().selected(panels().filter(([id])=>selection[id]).length,panels().length);
+}
+async function paint() {
+  const epoch = ++paintVersion;
+  ready = false;
+  updateStatus();
+  await Promise.all(panels().map(async panel => {
+    const [id] = panel;
+    const character = byId.get(selection[id]);
+    const [art,icon] = await Promise.all([
+      character ? resolveArt(character) : null, loadBadge(panel)
+    ]);
+    return {art,icon,character};
+  })).then(results => {
+    if (epoch !== paintVersion) return;
+    ctx.fillStyle = '#0a1422';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    results.forEach(({art,icon},index)=>drawPanel(index,art,icon));
+    ctx.save();
+    const site = 'https://myakku.github.io/wuwa-favorites/';
+    ctx.font = '600 23px system-ui';
+    ctx.fillStyle = '#d4e5e3';
+    ctx.textAlign = 'right';
+    ctx.fillText(site,canvas.width-layout.margin,canvas.height-16);
+    ctx.restore();
+    missing = results.flatMap(({character,art})=>character && !art ? [character] : []);
+    ready = true;
+    updateStatus();
+  });
+}
+
+function setActive(id, focus) {
+  active = id;
+  activeByMode[mode] = id;
+  $('search').value = '';
+  persist();
+  renderPicker();
+  if (focus) $('elements').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+}
+function panelButton([id,,,color,,icon],preview) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.style.setProperty('--accent',color);
+  button.setAttribute('aria-pressed',String(id===active));
+  if (preview) {
+    button.setAttribute('aria-label',panelName(id));
+    button.onclick = ()=>{
+      setActive(id,true);
+      $('picker').scrollIntoView({block:'nearest'});
+    };
+  } else {
+    const marker = document.createElement(icon ? 'img' : 'span');
+    if (icon) {
+      marker.src = icon;
+      marker.alt = '';
+      marker.className = 'category-icon';
+    } else {
+      marker.className = 'dot';
+      marker.setAttribute('aria-hidden','true');
+    }
+    button.append(marker,panelName(id));
+    button.onclick = ()=>setActive(id,true);
+  }
+  return button;
+}
+function renderPicker() {
+  renderCropControls();
+  $('elements').replaceChildren(...panels().map(panel=>panelButton(panel,false)));
+  $('preview-controls').replaceChildren(...panels().map((panel,index)=>{
+    const button=panelButton(panel,true);
+    const {x,y,width,height}=panelBounds(index);
+    button.style.left=100*x/canvas.width+'%';
+    button.style.width=100*width/canvas.width+'%';
+    button.style.top=100*y/canvas.height+'%';
+    button.style.height=100*height/canvas.height+'%';
+    return button;
+  }));
+  const available = catalog.filter(character=>belongs(character,mode,active));
+  $('picker-detail').textContent = t().detail(panelName(active),available.length);
+  $('clear').disabled = !selection[active];
+  const query = matchName($('search').value.trim());
+  const filtered = available.filter(character=>[characterName(character,'ru'),characterName(character,'en'),...character.aliases].some(name=>matchName(name).includes(query)));
+  filtered.sort((a,b)=>characterName(a).localeCompare(characterName(b),lang));
+  const color = panels().find(([id])=>id===active)[3];
+  $('choices').replaceChildren(...filtered.map(character=>{
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'choice';
+    button.dataset.id = character.id;
+    button.setAttribute('aria-pressed',String(selection[active]===character.id));
+    const portrait = document.createElement('span');
+    portrait.className = 'portrait';
+    portrait.style.setProperty('--accent',color+'55');
+    portrait.setAttribute('aria-hidden','true');
+    const initial = document.createElement('span');
+    initial.textContent = characterName(character).charAt(0);
+    const img = new Image();
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    let index = 0;
+    img.onload = ()=>{initial.hidden=true;img.hidden=false};
+    img.onerror = ()=>{if (index<character.icons.length) img.src=character.icons[index++];else img.hidden=true};
+    portrait.append(initial,img);
+    img.hidden = false;
+    if (character.icons.length) img.src=character.icons[index++];
+    else img.hidden=true;
+    button.append(portrait,characterName(character));
+    button.onclick = ()=>{
+      selection[active]=character.id;
+      actionMessage='';
+      persist();
+      renderPicker();
+      $('choices').querySelector('[data-id="'+character.id+'"]')?.focus({preventScroll:true});
+      paint();
+    };
+    return button;
+  }));
+  if (!filtered.length) $('choices').textContent = t().empty;
+}
+function localize() {
+  document.documentElement.lang = lang;
+  $('poster-size').textContent = 'PNG / ' + canvas.width + ' × ' + canvas.height;
+  for (const [id,label] of Object.entries({
+    subtitle:'subtitle','download-label':'download','picker-title':'picker','search-label':'search',
+    clear:'clear',legal:'legal',
+    'crop-x-label':'cropX','crop-y-label':'cropY','crop-zoom-label':'cropZoom','crop-reset':'cropReset'
+  })) $(id).textContent=t()[label];
+  $('search').placeholder=t().search;
+  $('elements').setAttribute('aria-label',t().categoryLabel);
+  renderModes();
+  canvas.setAttribute('aria-label',t().preview);
+  document.querySelectorAll('[data-lang]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.lang===lang)));
+  renderPicker();
+  paint();
+}
+
+function renderModes() {
+  $('modes').setAttribute('aria-label',t().modeLabel);
+  $('modes').replaceChildren(...Object.entries(modes).map(([id,{labels}])=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.dataset.mode=id;
+    button.textContent=labels[lang==='ru'?0:1];
+    button.setAttribute('aria-pressed',String(id===mode));
+    button.onclick=()=>{
+      if (mode===id) return;
+      mode=id;
+      active=activeByMode[mode];
+      $('search').value='';
+      actionMessage='';
+      persist();
+      localize();
+      $('modes').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    };
+    return button;
+  }));
+}
+
+function loadBadge([,,,,,src]) {
+  return src ? imageFrom(src).catch(()=>null) : null;
+}
+$('search').addEventListener('input',renderPicker);
+for (const input of cropInputs) {
+  input.addEventListener('input',()=>{
+    if (!selection[active]) return;
+    adjustments[cropKey(active)] = cropInputs.map(control=>control.valueAsNumber);
+    $('crop-reset').disabled = false;
+    persist();
+    paint();
+  });
+}
+$('crop-reset').onclick=()=>{
+  delete adjustments[cropKey(active)];
+  persist();
+  renderCropControls();
+  paint();
+};
+$('clear').onclick=()=>{
+  selection[active]=null;
+  actionMessage='';
+  persist();
+  renderPicker();
+  paint();
+};
+document.querySelectorAll('[data-lang]').forEach(button=>{
+  button.onclick=()=>{
+    lang=button.dataset.lang;
+    persist();
+    localize();
+  };
+});
+$('download').onclick=()=>{
+  if (!ready || exporting) return;
+  exporting=true;
+  const fileMode=mode;
+  const fileSize=canvas.width+'x'+canvas.height;
+  updateStatus();
+  try {
+    canvas.toBlob(blob=>{
+      if (blob) {
+        const url=URL.createObjectURL(blob);
+        const link=document.createElement('a');
+        link.href=url;
+        link.download='wuwa-favorites-'+fileMode+'-'+fileSize+'.png';
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),30000);
+      } else actionMessage='error';
+      exporting=false;
+      updateStatus();
+    },'image/png');
+  } catch {
+    actionMessage='error';
+    exporting=false;
+    updateStatus();
+  }
+};
+localize();

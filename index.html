@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Собери коллаж из любимых персонажей Wuthering Waves.">
+<title>Wuthering Waves Favorite Character Maker</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/modes.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><nav class="project-nav" aria-label="Favorites">
+<span class="brand" aria-current="page"><span aria-hidden="true">∿</span> WUWA FAVORITES</span>
+<a href="https://myakku.github.io/zzz-favorites/">ZZZ FAVORITES</a>
+<a href="https://myakku.github.io/hsr-favorites/">HSR FAVORITES</a>
+</nav><div class="languages" role="group" aria-label="Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div></header>
+<main>
+<section class="intro">
+<div><h1>Wuthering Waves <em>Favorites</em></h1><p id="subtitle"></p></div>
+<button type="button" id="download" class="primary"><span aria-hidden="true">↓</span> <span id="download-label"></span></button>
+</section>
+<nav class="modes" id="modes"></nav>
+<section class="stage" aria-label="Poster">
+<div class="frame"><canvas id="poster" width="1920" height="1080" role="img"></canvas><div id="preview-controls"></div></div>
+<div class="stage-footer"><span id="progress"></span><span id="poster-size"></span></div>
+</section>
+<details class="crop-controls" id="crop-controls" open>
+<summary id="crop-title"></summary>
+<fieldset id="crop-fields">
+<label><span id="crop-x-label"></span><input id="crop-x" type="range" min="-280" max="280" step="4" value="0"></label>
+<label><span id="crop-y-label"></span><input id="crop-y" type="range" min="-320" max="320" step="4" value="0"></label>
+<label><span id="crop-zoom-label"></span><input id="crop-zoom" type="range" min="30" max="240" step="1" value="100"></label>
+<button id="crop-reset" type="button"></button>
+</fieldset>
+</details>
+<section class="picker" id="picker">
+<div class="picker-top"><div><h2 id="picker-title"></h2><p id="picker-detail"></p></div><div class="search-wrap"><label class="sr" id="search-label" for="search"></label><input id="search" type="search" autocomplete="off"></div></div>
+<div id="elements" role="group"></div>
+<div id="choices"></div>
+<div class="picker-footer"><span id="status" role="status"></span><div><button id="clear" type="button"></button></div></div>
+</section>
+<footer><span id="legal"></span><span class="game-version">WuWa 3.8</span></footer>
+</main>
+</body></html>

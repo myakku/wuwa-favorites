@@ -1,0 +1,837 @@
+{
+  "checked": "2026-12-08",
+  "roster": "https://static.nanoka.cc/ww/3.8/character.json",
+  "game": "https://wutheringwaves.kurogames.com/en/main/news/detail/5830",
+  "artworkOwner": "Kuro Games",
+  "regionDetails": "https://static.nanoka.cc/ww/3.8/en/character/{id}.json",
+  "characters": {
+    "1102": {
+      "country": "Huanglong",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1102.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_shanhua_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1102.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_7_UI.webp"
+      }
+    },
+    "1103": {
+      "country": "Huanglong",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1103.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_bailian_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1103.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_6_UI.webp"
+      }
+    },
+    "1104": {
+      "country": "Huanglong",
+      "sex": "Male",
+      "art": {
+        "local": "assets/splash/1104.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_lingyang_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1104.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_14_UI.webp"
+      }
+    },
+    "1105": {
+      "country": "Huanglong",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1105.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_zhezhi_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1105.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_27_UI.webp"
+      }
+    },
+    "1106": {
+      "country": "Huanglong",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1106.png",
+        "url": "https://patchwiki.biligame.com/images/wutheringwaves/5/53/01of9issych47shs0fa79otxwlrh38i.png"
+      },
+      "icon": {
+        "local": "assets/portraits/1106.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_31_UI.webp"
+      }
+    },
+    "1107": {
+      "country": "Ragunna",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1107.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_kelaita_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1107.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_32_UI.webp"
+      }
+    },
+    "1108": {
+      "country": "Ashinohara",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1108.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_FeiXue_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1108.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_67_UI.webp"
+      }
+    },
+    "1109": {
+      "country": "New Federation",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1109.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_luosela_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1109.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_66_UI.webp"
+      }
+    },
+    "1110": {
+      "country": "Huanglong",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1110.webp",
+        "url": "https://pack.skowt.cc/asset/019fad97-047e-72a7-9736-63a73dca635e-preview.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1110.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_71_UI.webp"
+      }
+    },
+    "1202": {
+      "country": "Huanglong",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1202.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_maxiaofang_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1202.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_2_UI.webp"
+      }
+    },
+    "1203": {
+      "country": "New Federation",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1203.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_anke_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1203.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_8_UI.webp"
+      }
+    },
+    "1204": {
+      "country": "New Federation",
+      "sex": "Male",
+      "art": {
+        "local": "assets/splash/1204.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_baer_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1204.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_13_UI.webp"
+      }
+    },
+    "1205": {
+      "country": "Huanglong",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1205.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_changli_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1205.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_26_UI.webp"
+      }
+    },
+    "1206": {
+      "country": "Rinascita",
+      "sex": "Male",
+      "art": {
+        "local": "assets/splash/1206.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Bulante_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1206.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_44_UI.webp"
+      }
+    },
+    "1207": {
+      "country": "Rinascita",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1207.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_lupa_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1207.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_46_UI.webp"
+      }
+    },
+    "1208": {
+      "country": "Rinascita",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1208.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_jiabeilina_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1208.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_55_UI.webp"
+      }
+    },
+    "1209": {
+      "country": "New Federation",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1209.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Moning_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1209.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_61_UI.webp"
+      }
+    },
+    "1210": {
+      "country": "Lahai-Roi",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1210.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Aimisi_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1210.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_53_UI.webp"
+      }
+    },
+    "1211": {
+      "country": "▉█",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1211.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_daniya_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1211.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_64_UI.webp"
+      }
+    },
+    "1212": {
+      "country": "Huanglong",
+      "sex": "Male",
+      "art": {
+        "local": "assets/splash/1212.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_jingran_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1212.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_74_UI.webp"
+      }
+    },
+    "1301": {
+      "country": "New Federation",
+      "sex": "Male",
+      "art": {
+        "local": "assets/splash/1301.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_kakaluo_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1301.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_18_UI.webp"
+      }
+    },
+    "1302": {
+      "country": "Huanglong",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1302.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_yinlin_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1302.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_17_UI.webp"
+      }
+    },
+    "1303": {
+      "country": "Huanglong",
+      "sex": "Male",
+      "art": {
+        "local": "assets/splash/1303.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_yuanwu_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1303.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_15_UI.webp"
+      }
+    },
+    "1304": {
+      "country": "Huanglong",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1304.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_jinxi_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1304.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_24_UI.webp"
+      }
+    },
+    "1305": {
+      "country": "Huanglong",
+      "sex": "Male",
+      "art": {
+        "local": "assets/splash/1305.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_xiangliyao_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1305.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_25_UI.webp"
+      }
+    },
+    "1306": {
+      "country": "Rinascita",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1306.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_aogusita_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1306.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_51_UI.webp"
+      }
+    },
+    "1307": {
+      "country": "Huanglong",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1307.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Buling_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1307.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_58_UI.webp"
+      }
+    },
+    "1308": {
+      "country": "Unknown",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1308.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_LiBeiKa_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1308.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_69_UI.webp"
+      }
+    },
+    "1309": {
+      "country": "Unknown",
+      "sex": "Male",
+      "art": {
+        "local": "assets/splash/1309.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_zhujuenan_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1309.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_4_UI.webp"
+      }
+    },
+    "1310": {
+      "country": "Unknown",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1310.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_zhujue_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1310.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_5_UI.webp"
+      }
+    },
+    "1311": {
+      "country": "Unknown",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1311.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Xin_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1311.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_75_UI.webp"
+      }
+    },
+    "1312": {
+      "country": "Mengzhou",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1312.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_SuoMing_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1312.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_76_UI.webp"
+      }
+    },
+    "1402": {
+      "country": "Huanglong",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1402.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_yangyang_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1402.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_1_UI.webp"
+      }
+    },
+    "1403": {
+      "country": "New Federation",
+      "sex": "Male",
+      "art": {
+        "local": "assets/splash/1403.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_qiushui_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1403.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_12_UI.webp"
+      }
+    },
+    "1404": {
+      "country": "Huanglong",
+      "sex": "Male",
+      "art": {
+        "local": "assets/splash/1404.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_jiyan_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1404.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_11_UI.webp"
+      }
+    },
+    "1405": {
+      "country": "Huanglong",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1405.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_jiexin_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1405.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_23_UI.webp"
+      }
+    },
+    "1406": {
+      "country": "Unknown",
+      "sex": "Male",
+      "art": {
+        "local": "assets/splash/1406.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_zhujuenan_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1406.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_4_UI.webp"
+      }
+    },
+    "1407": {
+      "country": "Rinascita",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1407.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_xiakong_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1407.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_37_UI.webp"
+      }
+    },
+    "1408": {
+      "country": "Unknown",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1408.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_zhujue_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1408.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_5_UI.webp"
+      }
+    },
+    "1409": {
+      "country": "Rinascita",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1409.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_katixiya_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1409.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_40_UI.webp"
+      }
+    },
+    "1410": {
+      "country": "Rinascita",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1410.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_younuo_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1410.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_48_UI.webp"
+      }
+    },
+    "1411": {
+      "country": "Huanglong",
+      "sex": "Male",
+      "art": {
+        "local": "assets/splash/1411.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Qiuyuan_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1411.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_56_UI.webp"
+      }
+    },
+    "1412": {
+      "country": "Lahai-Roi",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1412.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_xigelika_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1412.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_65_UI.webp"
+      }
+    },
+    "1413": {
+      "country": "Huanglong",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1413.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_qingxiao_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1413.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_73_UI.webp"
+      }
+    },
+    "1501": {
+      "country": "Unknown",
+      "sex": "Male",
+      "art": {
+        "local": "assets/splash/1501.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_zhujuenan_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1501.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_4_UI.webp"
+      }
+    },
+    "1502": {
+      "country": "Unknown",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1502.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_zhujue_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1502.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_5_UI.webp"
+      }
+    },
+    "1503": {
+      "country": "New Federation",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1503.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_jueyuan_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1503.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_3_UI.webp"
+      }
+    },
+    "1504": {
+      "country": "Huanglong",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1504.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_dengdeng_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1504.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_30_UI.webp"
+      }
+    },
+    "1505": {
+      "country": "The Black Shores",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1505.webp",
+        "url": "https://pack.skowt.cc/asset/01a071a2-4533-739d-8202-74406bee0050-preview.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1505.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_28_UI.webp"
+      }
+    },
+    "1506": {
+      "country": "Rinascita",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1506.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Feibi_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1506.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_45_UI.webp"
+      }
+    },
+    "1507": {
+      "country": "Rinascita",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1507.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_zanni_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1507.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_38_UI.webp"
+      }
+    },
+    "1508": {
+      "country": "Ashinohara",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1508.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Qianxiao_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1508.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_57_UI.webp"
+      }
+    },
+    "1509": {
+      "country": "New Federation",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1509.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Linnai_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1509.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_60_UI.webp"
+      }
+    },
+    "1510": {
+      "country": "New Federation",
+      "sex": "Male",
+      "art": {
+        "local": "assets/splash/1510.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Luhesi_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1510.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_54_UI.webp"
+      }
+    },
+    "1511": {
+      "country": "Unknown",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1511.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_luxi_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1511.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_68_UI.webp"
+      }
+    },
+    "1512": {
+      "country": "<s>Federated Cities</s>",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1512.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Lili_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1512.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_77_UI.webp"
+      }
+    },
+    "1601": {
+      "country": "Huanglong",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1601.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_taohua_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1601.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_9_UI.webp"
+      }
+    },
+    "1602": {
+      "country": "Huanglong",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1602.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_micai_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1602.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_10_UI.webp"
+      }
+    },
+    "1603": {
+      "country": "Unknown",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1603.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_chun_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1603.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_29_UI.webp"
+      }
+    },
+    "1604": {
+      "country": "Unknown",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1604.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_zhujue_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1604.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_5_UI.webp"
+      }
+    },
+    "1605": {
+      "country": "Unknown",
+      "sex": "Male",
+      "art": {
+        "local": "assets/splash/1605.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_zhujuenan_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1605.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_4_UI.webp"
+      }
+    },
+    "1606": {
+      "country": "Rinascita",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1606.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_luokeke_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1606.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_33_UI.webp"
+      }
+    },
+    "1607": {
+      "country": "Rinascita",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1607.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_kanteleila_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1607.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_34_UI.webp"
+      }
+    },
+    "1608": {
+      "country": "Unknown",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1608.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_fuluoluo_UI.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1608.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_41_UI.webp"
+      }
+    },
+    "1610": {
+      "country": "Huanglong",
+      "sex": "Female",
+      "art": {
+        "local": "assets/splash/1610.webp",
+        "url": "https://pack.skowt.cc/asset/01a1f3ac-5485-7489-a540-9641cfe80ecd-preview.webp"
+      },
+      "icon": {
+        "local": "assets/portraits/1610.webp",
+        "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconRoleHeadCircle256/T_IconRoleHeadCircle256_70_UI.webp"
+      }
+    }
+  },
+  "element": {
+    "1": {
+      "local": "assets/badges/element-1.webp",
+      "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconElementRound/T_IconElementIce1_UI.webp"
+    },
+    "2": {
+      "local": "assets/badges/element-2.webp",
+      "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconElementRound/T_IconElementFire1_UI.webp"
+    },
+    "3": {
+      "local": "assets/badges/element-3.webp",
+      "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconElementRound/T_IconElementThunder1_UI.webp"
+    },
+    "4": {
+      "local": "assets/badges/element-4.webp",
+      "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconElementRound/T_IconElementWind1_UI.webp"
+    },
+    "5": {
+      "local": "assets/badges/element-5.webp",
+      "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconElementRound/T_IconElementLight1_UI.webp"
+    },
+    "6": {
+      "local": "assets/badges/element-6.webp",
+      "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Image/IconElementRound/T_IconElementDark1_UI.webp"
+    }
+  },
+  "weapon": {
+    "1": {
+      "local": "assets/badges/weapon-1.webp",
+      "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconNorSword.webp"
+    },
+    "2": {
+      "local": "assets/badges/weapon-2.webp",
+      "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconNorKnife.webp"
+    },
+    "3": {
+      "local": "assets/badges/weapon-3.webp",
+      "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconNorGun.webp"
+    },
+    "4": {
+      "local": "assets/badges/weapon-4.webp",
+      "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconNorFist.webp"
+    },
+    "5": {
+      "local": "assets/badges/weapon-5.webp",
+      "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconNorMagic.webp"
+    }
+  }
+}
