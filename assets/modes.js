@@ -64,8 +64,7 @@ globalThis.WUWA_MODES = {
       "Faction"
     ],
     "rows": [
-      4,
-      4
+      6
     ],
     "panels": [
       [
@@ -97,13 +96,6 @@ globalThis.WUWA_MODES = {
         "1512"
       ],
       [
-        "region-ashinohara",
-        "Асинохара",
-        "Ashinohara",
-        "#e3a8b7",
-        "1108"
-      ],
-      [
         "region-black-shores",
         "Чёрные берега",
         "The Black Shores",
@@ -111,18 +103,11 @@ globalThis.WUWA_MODES = {
         "1505"
       ],
       [
-        "region-fractsidus",
-        "Фракцидус",
-        "Fractsidus",
-        "#c06c85",
-        "1608"
-      ],
-      [
-        "region-night-city",
-        "Найт-Сити",
-        "Night City",
+        "region-other",
+        "Другое",
+        "Other",
         "#b0b8c2",
-        "1511"
+        "1108"
       ]
     ]
   },

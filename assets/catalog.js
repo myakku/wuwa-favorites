@@ -102,7 +102,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-1",
       "weapons": "weapon-2",
-      "regions": "region-ashinohara",
+      "regions": "region-other",
       "art": "assets/splash/1108.webp",
       "icons": [
         "assets/portraits/1108.webp"
@@ -407,7 +407,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-3",
       "weapons": "weapon-3",
-      "regions": "region-night-city",
+      "regions": "region-other",
       "art": "assets/splash/1308.webp",
       "icons": [
         "assets/portraits/1308.webp"
@@ -854,7 +854,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-5",
       "weapons": "weapon-3",
-      "regions": "region-night-city",
+      "regions": "region-other",
       "art": "assets/splash/1511.webp",
       "icons": [
         "assets/portraits/1511.webp"
@@ -995,7 +995,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-6",
       "weapons": "weapon-5",
-      "regions": "region-fractsidus",
+      "regions": "region-other",
       "art": "assets/splash/1608.webp",
       "icons": [
         "assets/portraits/1608.webp"

@@ -40,12 +40,21 @@ let lang = saved?.lang === 'en' ? 'en' : 'ru';
 const savedMode = saved?.mode;
 let mode = Object.hasOwn(modes,savedMode) ? savedMode : 'elements';
 const savedActive = saved?.activeByMode ?? {elements:saved?.active};
+const mergedRegions = ['region-ashinohara','region-fractsidus','region-night-city'];
+const savedSelection = {...saved?.selection};
+if (!Object.hasOwn(savedSelection,'region-other')) {
+  const previous = [savedActive.regions,...mergedRegions].find(id=>
+    mergedRegions.includes(id) && belongs(byId.get(savedSelection[id]),'regions','region-other')
+  );
+  if (previous) savedSelection['region-other'] = savedSelection[previous];
+}
 const activeByMode = Object.fromEntries(Object.entries(modes).map(([id,{panels}])=>[
-  id, panels.some(([panel])=>panel===savedActive[id]) ? savedActive[id] : panels[0][0]
+  id, id === 'regions' && mergedRegions.includes(savedActive[id]) ? 'region-other' :
+    panels.some(([panel])=>panel===savedActive[id]) ? savedActive[id] : panels[0][0]
 ]));
 let active = activeByMode[mode];
 const selection = Object.fromEntries(Object.entries(modes).flatMap(([type,{panels}])=>panels.map(([id,,,,starter])=>{
-  const selected = Object.hasOwn(saved?.selection ?? {},id) ? saved.selection[id] : starter;
+  const selected = Object.hasOwn(savedSelection,id) ? savedSelection[id] : starter;
   const candidate = type === 'weapons' && byId.get(selected)?.roverAppearance ? 'rover' : selected;
   return [id,candidate === null || belongs(byId.get(candidate),type,id) ? candidate : starter];
 })));
@@ -53,6 +62,15 @@ const adjustments = saved?.adjustments && typeof saved.adjustments === 'object' 
   ? saved.adjustments : {};
 const outfitSelections = saved?.outfitSelections && typeof saved.outfitSelections === 'object' && !Array.isArray(saved.outfitSelections)
   ? saved.outfitSelections : {};
+for (const settings of [adjustments,outfitSelections]) {
+  for (const [setting,value] of Object.entries(settings)) {
+    const separator = setting.indexOf(':');
+    if (!mergedRegions.includes(setting.slice(0,separator))) continue;
+    const migrated = 'region-other' + setting.slice(separator);
+    if (!Object.hasOwn(settings,migrated)) settings[migrated] = value;
+    delete settings[setting];
+  }
+}
 const appearanceSelections = {
   'weapon-2':byId.get(saved?.selection?.['weapon-2'])?.roverAppearance,
   ...saved?.appearanceSelections
