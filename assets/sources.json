@@ -1219,6 +1219,9 @@
         "1301",
         "1512"
       ],
+      "ashinohara": [
+        "1108"
+      ],
       "black-shores": [
         "1203",
         "1208",
@@ -1228,9 +1231,10 @@
         "1603",
         "rover"
       ],
-      "other": [
-        "1108",
-        "1608",
+      "fractsidus": [
+        "1608"
+      ],
+      "night-city": [
         "1308",
         "1511"
       ]
@@ -1247,11 +1251,10 @@
     "notes": {
       "lily": "Federated Cities are grouped under New Federation at the project owner’s request.",
       "denia": "Grouped with Startorch Academy in Lahai-Roi. Fractsidus is crossed out in the profile.",
-      "nightCity": "The two Cyberpunk crossover characters are associated with Night City. Lucy’s game profile lists Lahai-Roi.",
+      "nightCity": "The two Cyberpunk crossover characters share a Night City panel. Lucy’s game profile lists Lahai-Roi.",
       "rover": "Grouped with the Black Shores, which Rover founded in the main story.",
       "jinzhou": "Mortefi and Verina are affiliated with Jinzhou. Hsin is affiliated with Mengzhou City Hall.",
-      "lahaiRoi": "Startorch Academy, Spacetrek Collective and the Roya Tribe share Lahai-Roi.",
-      "other": "Ashinohara, Fractsidus and Night City share one collage panel. The original profile affiliations and countries are recorded above."
+      "lahaiRoi": "Startorch Academy, Spacetrek Collective and the Roya Tribe share Lahai-Roi."
     }
   },
   "outfits": {
