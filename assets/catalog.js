@@ -12,6 +12,14 @@ globalThis.WUWA_CATALOG = {
       "art": "assets/splash/1102.webp",
       "icons": [
         "assets/portraits/1102.webp"
+      ],
+      "outfits": [
+        {
+          "id": "exorcistic-adjuration",
+          "ru": "Exorcistic Adjuration",
+          "en": "Exorcistic Adjuration",
+          "art": "assets/outfits/1102-exorcistic-adjuration.webp"
+        }
       ]
     },
     {
@@ -77,6 +85,14 @@ globalThis.WUWA_CATALOG = {
       "art": "assets/splash/1107.webp",
       "icons": [
         "assets/portraits/1107.webp"
+      ],
+      "outfits": [
+        {
+          "id": "splashing-summer",
+          "ru": "Splashing Summer",
+          "en": "Splashing Summer",
+          "art": "assets/outfits/1107-splashing-summer.webp"
+        }
       ]
     },
     {
@@ -90,6 +106,14 @@ globalThis.WUWA_CATALOG = {
       "art": "assets/splash/1108.webp",
       "icons": [
         "assets/portraits/1108.webp"
+      ],
+      "outfits": [
+        {
+          "id": "lune-noire",
+          "ru": "Lune Noire",
+          "en": "Lune Noire",
+          "art": "assets/outfits/1108-lune-noire.webp"
+        }
       ]
     },
     {
@@ -99,7 +123,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-1",
       "weapons": "weapon-5",
-      "regions": "region-new-federation",
+      "regions": "region-lahai-roi",
       "art": "assets/splash/1109.webp",
       "icons": [
         "assets/portraits/1109.webp"
@@ -138,7 +162,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-2",
       "weapons": "weapon-5",
-      "regions": "region-new-federation",
+      "regions": "region-black-shores",
       "art": "assets/splash/1203.webp",
       "icons": [
         "assets/portraits/1203.webp"
@@ -151,7 +175,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-2",
       "weapons": "weapon-3",
-      "regions": "region-new-federation",
+      "regions": "region-huanglong",
       "art": "assets/splash/1204.webp",
       "icons": [
         "assets/portraits/1204.webp"
@@ -168,6 +192,14 @@ globalThis.WUWA_CATALOG = {
       "art": "assets/splash/1205.webp",
       "icons": [
         "assets/portraits/1205.webp"
+      ],
+      "outfits": [
+        {
+          "id": "laurel-nymph",
+          "ru": "Laurel Nymph",
+          "en": "Laurel Nymph",
+          "art": "assets/outfits/1205-laurel-nymph.webp"
+        }
       ]
     },
     {
@@ -203,7 +235,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-2",
       "weapons": "weapon-3",
-      "regions": "region-rinascita",
+      "regions": "region-black-shores",
       "art": "assets/splash/1208.webp",
       "icons": [
         "assets/portraits/1208.webp"
@@ -216,10 +248,18 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-2",
       "weapons": "weapon-1",
-      "regions": "region-new-federation",
+      "regions": "region-lahai-roi",
       "art": "assets/splash/1209.webp",
       "icons": [
         "assets/portraits/1209.webp"
+      ],
+      "outfits": [
+        {
+          "id": "plush-dream",
+          "ru": "Plush Dream",
+          "en": "Plush Dream",
+          "art": "assets/outfits/1209-plush-dream.webp"
+        }
       ]
     },
     {
@@ -242,7 +282,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-2",
       "weapons": "weapon-5",
-      "regions": "region-unknown",
+      "regions": "region-lahai-roi",
       "art": "assets/splash/1211.webp",
       "icons": [
         "assets/portraits/1211.webp"
@@ -311,6 +351,14 @@ globalThis.WUWA_CATALOG = {
       "art": "assets/splash/1304.webp",
       "icons": [
         "assets/portraits/1304.webp"
+      ],
+      "outfits": [
+        {
+          "id": "peach-blossom",
+          "ru": "Peach Blossom",
+          "en": "Peach Blossom",
+          "art": "assets/outfits/1304-peach-blossom.webp"
+        }
       ]
     },
     {
@@ -346,7 +394,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-3",
       "weapons": "weapon-5",
-      "regions": "region-huanglong",
+      "regions": "region-black-shores",
       "art": "assets/splash/1307.webp",
       "icons": [
         "assets/portraits/1307.webp"
@@ -359,7 +407,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-3",
       "weapons": "weapon-3",
-      "regions": "region-unknown",
+      "regions": "region-night-city",
       "art": "assets/splash/1308.webp",
       "icons": [
         "assets/portraits/1308.webp"
@@ -374,11 +422,20 @@ globalThis.WUWA_CATALOG = {
         "Ровер"
       ],
       "elements": "element-3",
-      "weapons": "weapon-2",
-      "regions": "region-unknown",
+      "weapons": null,
+      "regions": null,
       "art": "assets/splash/1309.webp",
       "icons": [
         "assets/portraits/1309.webp"
+      ],
+      "roverAppearance": "male",
+      "outfits": [
+        {
+          "id": "perpetual-spark",
+          "ru": "Perpetual Spark",
+          "en": "Perpetual Spark",
+          "art": "assets/outfits/rover-male-perpetual-spark.webp"
+        }
       ]
     },
     {
@@ -390,11 +447,20 @@ globalThis.WUWA_CATALOG = {
         "Ровер"
       ],
       "elements": "element-3",
-      "weapons": "weapon-2",
-      "regions": "region-unknown",
+      "weapons": null,
+      "regions": null,
       "art": "assets/splash/1310.webp",
       "icons": [
         "assets/portraits/1310.webp"
+      ],
+      "roverAppearance": "female",
+      "outfits": [
+        {
+          "id": "perpetual-spark",
+          "ru": "Perpetual Spark",
+          "en": "Perpetual Spark",
+          "art": "assets/outfits/rover-female-perpetual-spark.webp"
+        }
       ]
     },
     {
@@ -404,7 +470,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-3",
       "weapons": "weapon-5",
-      "regions": "region-unknown",
+      "regions": "region-huanglong",
       "art": "assets/splash/1311.webp",
       "icons": [
         "assets/portraits/1311.webp"
@@ -443,7 +509,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-4",
       "weapons": "weapon-3",
-      "regions": "region-new-federation",
+      "regions": "region-black-shores",
       "art": "assets/splash/1403.webp",
       "icons": [
         "assets/portraits/1403.webp"
@@ -484,11 +550,20 @@ globalThis.WUWA_CATALOG = {
         "Ровер"
       ],
       "elements": "element-4",
-      "weapons": "weapon-2",
-      "regions": "region-unknown",
+      "weapons": null,
+      "regions": null,
       "art": "assets/splash/1406.webp",
       "icons": [
         "assets/portraits/1406.webp"
+      ],
+      "roverAppearance": "male",
+      "outfits": [
+        {
+          "id": "perpetual-spark",
+          "ru": "Perpetual Spark",
+          "en": "Perpetual Spark",
+          "art": "assets/outfits/rover-male-perpetual-spark.webp"
+        }
       ]
     },
     {
@@ -513,11 +588,20 @@ globalThis.WUWA_CATALOG = {
         "Ровер"
       ],
       "elements": "element-4",
-      "weapons": "weapon-2",
-      "regions": "region-unknown",
+      "weapons": null,
+      "regions": null,
       "art": "assets/splash/1408.webp",
       "icons": [
         "assets/portraits/1408.webp"
+      ],
+      "roverAppearance": "female",
+      "outfits": [
+        {
+          "id": "perpetual-spark",
+          "ru": "Perpetual Spark",
+          "en": "Perpetual Spark",
+          "art": "assets/outfits/rover-female-perpetual-spark.webp"
+        }
       ]
     },
     {
@@ -594,11 +678,20 @@ globalThis.WUWA_CATALOG = {
         "Ровер"
       ],
       "elements": "element-5",
-      "weapons": "weapon-2",
-      "regions": "region-unknown",
+      "weapons": null,
+      "regions": null,
       "art": "assets/splash/1501.webp",
       "icons": [
         "assets/portraits/1501.webp"
+      ],
+      "roverAppearance": "male",
+      "outfits": [
+        {
+          "id": "perpetual-spark",
+          "ru": "Perpetual Spark",
+          "en": "Perpetual Spark",
+          "art": "assets/outfits/rover-male-perpetual-spark.webp"
+        }
       ]
     },
     {
@@ -610,11 +703,20 @@ globalThis.WUWA_CATALOG = {
         "Ровер"
       ],
       "elements": "element-5",
-      "weapons": "weapon-2",
-      "regions": "region-unknown",
+      "weapons": null,
+      "regions": null,
       "art": "assets/splash/1502.webp",
       "icons": [
         "assets/portraits/1502.webp"
+      ],
+      "roverAppearance": "female",
+      "outfits": [
+        {
+          "id": "perpetual-spark",
+          "ru": "Perpetual Spark",
+          "en": "Perpetual Spark",
+          "art": "assets/outfits/rover-female-perpetual-spark.webp"
+        }
       ]
     },
     {
@@ -624,7 +726,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-5",
       "weapons": "weapon-5",
-      "regions": "region-new-federation",
+      "regions": "region-huanglong",
       "art": "assets/splash/1503.webp",
       "icons": [
         "assets/portraits/1503.webp"
@@ -680,6 +782,14 @@ globalThis.WUWA_CATALOG = {
       "art": "assets/splash/1507.webp",
       "icons": [
         "assets/portraits/1507.webp"
+      ],
+      "outfits": [
+        {
+          "id": "downtown-repose",
+          "ru": "Downtown Repose",
+          "en": "Downtown Repose",
+          "art": "assets/outfits/1507-downtown-repose.webp"
+        }
       ]
     },
     {
@@ -689,10 +799,18 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-6",
       "weapons": "weapon-1",
-      "regions": "region-ashinohara",
+      "regions": "region-lahai-roi",
       "art": "assets/splash/1508.webp",
       "icons": [
         "assets/portraits/1508.webp"
+      ],
+      "outfits": [
+        {
+          "id": "peach-parfait",
+          "ru": "Peach Parfait",
+          "en": "Peach Parfait",
+          "art": "assets/outfits/1508-peach-parfait.webp"
+        }
       ]
     },
     {
@@ -702,10 +820,18 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-5",
       "weapons": "weapon-3",
-      "regions": "region-new-federation",
+      "regions": "region-lahai-roi",
       "art": "assets/splash/1509.webp",
       "icons": [
         "assets/portraits/1509.webp"
+      ],
+      "outfits": [
+        {
+          "id": "peppermint",
+          "ru": "Peppermint",
+          "en": "Peppermint",
+          "art": "assets/outfits/1509-peppermint.webp"
+        }
       ]
     },
     {
@@ -715,7 +841,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-5",
       "weapons": "weapon-4",
-      "regions": "region-new-federation",
+      "regions": "region-lahai-roi",
       "art": "assets/splash/1510.webp",
       "icons": [
         "assets/portraits/1510.webp"
@@ -728,7 +854,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-5",
       "weapons": "weapon-3",
-      "regions": "region-unknown",
+      "regions": "region-night-city",
       "art": "assets/splash/1511.webp",
       "icons": [
         "assets/portraits/1511.webp"
@@ -741,7 +867,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-5",
       "weapons": "weapon-3",
-      "regions": "region-federated-cities",
+      "regions": "region-new-federation",
       "art": "assets/splash/1512.webp",
       "icons": [
         "assets/portraits/1512.webp"
@@ -780,7 +906,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-6",
       "weapons": "weapon-2",
-      "regions": "region-unknown",
+      "regions": "region-black-shores",
       "art": "assets/splash/1603.webp",
       "icons": [
         "assets/portraits/1603.webp"
@@ -795,11 +921,20 @@ globalThis.WUWA_CATALOG = {
         "Ровер"
       ],
       "elements": "element-6",
-      "weapons": "weapon-2",
-      "regions": "region-unknown",
+      "weapons": null,
+      "regions": null,
       "art": "assets/splash/1604.webp",
       "icons": [
         "assets/portraits/1604.webp"
+      ],
+      "roverAppearance": "female",
+      "outfits": [
+        {
+          "id": "perpetual-spark",
+          "ru": "Perpetual Spark",
+          "en": "Perpetual Spark",
+          "art": "assets/outfits/rover-female-perpetual-spark.webp"
+        }
       ]
     },
     {
@@ -811,11 +946,20 @@ globalThis.WUWA_CATALOG = {
         "Ровер"
       ],
       "elements": "element-6",
-      "weapons": "weapon-2",
-      "regions": "region-unknown",
+      "weapons": null,
+      "regions": null,
       "art": "assets/splash/1605.webp",
       "icons": [
         "assets/portraits/1605.webp"
+      ],
+      "roverAppearance": "male",
+      "outfits": [
+        {
+          "id": "perpetual-spark",
+          "ru": "Perpetual Spark",
+          "en": "Perpetual Spark",
+          "art": "assets/outfits/rover-male-perpetual-spark.webp"
+        }
       ]
     },
     {
@@ -851,7 +995,7 @@ globalThis.WUWA_CATALOG = {
       "aliases": [],
       "elements": "element-6",
       "weapons": "weapon-5",
-      "regions": "region-unknown",
+      "regions": "region-fractsidus",
       "art": "assets/splash/1608.webp",
       "icons": [
         "assets/portraits/1608.webp"
@@ -868,6 +1012,46 @@ globalThis.WUWA_CATALOG = {
       "art": "assets/splash/1610.webp",
       "icons": [
         "assets/portraits/1610.webp"
+      ]
+    },
+    {
+      "id": "rover",
+      "en": "Rover",
+      "ru": "Ровер",
+      "aliases": [],
+      "elements": null,
+      "regions": "region-black-shores",
+      "weapons": "weapon-2",
+      "icons": [
+        "assets/portraits/1501.webp"
+      ],
+      "appearances": [
+        {
+          "id": "male",
+          "art": "assets/splash/1501.webp",
+          "frameId": "1501",
+          "outfits": [
+            {
+              "id": "perpetual-spark",
+              "ru": "Perpetual Spark",
+              "en": "Perpetual Spark",
+              "art": "assets/outfits/rover-male-perpetual-spark.webp"
+            }
+          ]
+        },
+        {
+          "id": "female",
+          "art": "assets/splash/1502.webp",
+          "frameId": "1502",
+          "outfits": [
+            {
+              "id": "perpetual-spark",
+              "ru": "Perpetual Spark",
+              "en": "Perpetual Spark",
+              "art": "assets/outfits/rover-female-perpetual-spark.webp"
+            }
+          ]
+        }
       ]
     }
   ]

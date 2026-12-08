@@ -13,7 +13,7 @@ const copy = {
 
     selected:(n,total)=>'Выбрано ' + n + ' из ' + total, detail:(name,n)=>name + ' · ' + n + ' в каталоге',
     crop:'Настроить кадр', cropX:'Влево / вправо', cropY:'Вверх / вниз', cropZoom:'Масштаб', cropReset:'Вернуть автокадр',
-
+    outfit:'Костюм', original:'Оригинал', appearance:'Внешность', male:'Мужская', female:'Женская',
     preview:'Предпросмотр коллажа', blank:'СВОБОДНО'
   },
   en:{
@@ -25,7 +25,7 @@ const copy = {
 
     selected:(n,total)=>n + ' of ' + total + ' selected', detail:(name,n)=>name + ' · ' + n + ' in the catalog',
     crop:'Adjust framing', cropX:'Left / right', cropY:'Up / down', cropZoom:'Zoom', cropReset:'Reset to auto',
-
+    outfit:'Outfit', original:'Original', appearance:'Appearance', male:'Male', female:'Female',
     preview:'Collage preview', blank:'EMPTY'
   }
 };
@@ -46,10 +46,23 @@ const activeByMode = Object.fromEntries(Object.entries(modes).map(([id,{panels}]
 let active = activeByMode[mode];
 const selection = Object.fromEntries(Object.entries(modes).flatMap(([type,{panels}])=>panels.map(([id,,,,starter])=>{
   const selected = Object.hasOwn(saved?.selection ?? {},id) ? saved.selection[id] : starter;
-  return [id,belongs(byId.get(selected),type,id) ? selected : null];
-}))); 
+  const candidate = type === 'weapons' && byId.get(selected)?.roverAppearance ? 'rover' : selected;
+  return [id,candidate === null || belongs(byId.get(candidate),type,id) ? candidate : starter];
+})));
 const adjustments = saved?.adjustments && typeof saved.adjustments === 'object' && !Array.isArray(saved.adjustments)
   ? saved.adjustments : {};
+const outfitSelections = saved?.outfitSelections && typeof saved.outfitSelections === 'object' && !Array.isArray(saved.outfitSelections)
+  ? saved.outfitSelections : {};
+const appearanceSelections = {
+  'weapon-2':byId.get(saved?.selection?.['weapon-2'])?.roverAppearance,
+  ...saved?.appearanceSelections
+};
+for (const legacyId of ['1501','1502']) {
+  const legacyKey = 'weapon-2:' + legacyId;
+  const appearance = byId.get(legacyId).roverAppearance;
+  const newKey = 'weapon-2:rover:' + appearance;
+  if (adjustments[legacyKey] && !adjustments[newKey]) adjustments[newKey] = adjustments[legacyKey];
+}
 const cropInputs = ['crop-x','crop-y','crop-zoom'].map($);
 const autoFrame = [0,0,100];
 
@@ -81,10 +94,27 @@ function characterName(character,language = lang) {
 const matchName = value => value.toLocaleLowerCase().normalize('NFKC').replaceAll('ё','е');
 
 function persist() {
-  try { localStorage.setItem(key,JSON.stringify({lang,mode,active,activeByMode,selection,adjustments})); } catch {}
+  try {
+    localStorage.setItem(key,JSON.stringify({lang,mode,active,activeByMode,selection,adjustments,outfitSelections,appearanceSelections}));
+  } catch {}
+}
+function selectedAppearance(panel) {
+  const appearances = byId.get(selection[panel])?.appearances;
+  return appearances?.find(appearance=>appearance.id===appearanceSelections[panel]) ?? appearances?.[0];
+}
+function characterKey(panel) {
+  const appearance = selectedAppearance(panel);
+  return panel + ':' + selection[panel] + (appearance ? ':' + appearance.id : '');
+}
+function outfitsFor(panel) {
+  return selectedAppearance(panel)?.outfits ?? byId.get(selection[panel])?.outfits ?? [];
+}
+function selectedOutfit(panel) {
+  return outfitsFor(panel).find(outfit=>outfit.id===outfitSelections[characterKey(panel)]);
 }
 function cropKey(id) {
-  return id + ':' + selection[id];
+  const outfit = selectedOutfit(id);
+  return characterKey(id) + (outfit ? ':' + outfit.id : '');
 }
 function adjustment(element) {
   const values = adjustments[cropKey(element)];
@@ -98,6 +128,14 @@ function renderCropControls() {
   const character = byId.get(selection[active]);
   $('crop-title').textContent = t().crop + ' · ' + (character ? characterName(character) : panelName(active));
   $('crop-fields').disabled = !character;
+  const appearances = character?.appearances ?? [];
+  $('appearance-control').hidden = !appearances.length;
+  $('appearance').replaceChildren(...appearances.map(appearance=>new Option(t()[appearance.id],appearance.id)));
+  $('appearance').value = selectedAppearance(active)?.id ?? '';
+  const outfits = outfitsFor(active);
+  $('outfit-control').hidden = !outfits.length;
+  $('outfit').replaceChildren(new Option(t().original,''),...outfits.map(outfit=>new Option(outfit[lang],outfit.id)));
+  $('outfit').value = selectedOutfit(active)?.id ?? '';
   const values = adjustment(active);
   cropInputs.forEach((input,index)=>{input.value=values[index]});
   $('crop-reset').disabled = values.every((value,index)=>value===autoFrame[index]);
@@ -121,10 +159,11 @@ function imageFrom(src) {
   }
   return imageCache.get(src);
 }
-async function resolveArt(character) {
+async function resolveArt(character, appearance, outfit) {
   try {
-    const image = await imageFrom(character.art);
-    return {image,face:starterFraming[character.id] ?? inferCrop(image)};
+    const image = await imageFrom(outfit?.art ?? appearance?.art ?? character.art);
+    const frame = outfit ? undefined : starterFraming[appearance?.frameId ?? character.id];
+    return {image,face:frame ?? inferCrop(image)};
   } catch {
     return null;
   }
@@ -348,7 +387,7 @@ async function paint() {
     const [id] = panel;
     const character = byId.get(selection[id]);
     const [art,icon] = await Promise.all([
-      character ? resolveArt(character) : null, loadBadge(panel)
+      character ? resolveArt(character,selectedAppearance(id),selectedOutfit(id)) : null, loadBadge(panel)
     ]);
     return {art,icon,character};
   })).then(results => {
@@ -464,7 +503,8 @@ function localize() {
   for (const [id,label] of Object.entries({
     subtitle:'subtitle','download-label':'download','picker-title':'picker','search-label':'search',
     clear:'clear',legal:'legal',
-    'crop-x-label':'cropX','crop-y-label':'cropY','crop-zoom-label':'cropZoom','crop-reset':'cropReset'
+    'crop-x-label':'cropX','crop-y-label':'cropY','crop-zoom-label':'cropZoom','crop-reset':'cropReset',
+    'outfit-label':'outfit','appearance-label':'appearance'
   })) $(id).textContent=t()[label];
   $('search').placeholder=t().search;
   $('elements').setAttribute('aria-label',t().categoryLabel);
@@ -512,6 +552,18 @@ for (const input of cropInputs) {
 }
 $('crop-reset').onclick=()=>{
   delete adjustments[cropKey(active)];
+  persist();
+  renderCropControls();
+  paint();
+};
+$('appearance').onchange=()=>{
+  appearanceSelections[active] = $('appearance').value;
+  persist();
+  renderCropControls();
+  paint();
+};
+$('outfit').onchange=()=>{
+  outfitSelections[characterKey(active)] = $('outfit').value;
   persist();
   renderCropControls();
   paint();

@@ -60,8 +60,8 @@ globalThis.WUWA_MODES = {
   },
   "regions": {
     "labels": [
-      "Регион",
-      "Region"
+      "Фракция",
+      "Faction"
     ],
     "rows": [
       4,
@@ -94,14 +94,14 @@ globalThis.WUWA_MODES = {
         "Новая Федерация",
         "New Federation",
         "#e09777",
-        "1509"
+        "1512"
       ],
       [
         "region-ashinohara",
         "Асинохара",
         "Ashinohara",
         "#e3a8b7",
-        "1508"
+        "1108"
       ],
       [
         "region-black-shores",
@@ -111,18 +111,18 @@ globalThis.WUWA_MODES = {
         "1505"
       ],
       [
-        "region-federated-cities",
-        "Федеративные города",
-        "Federated Cities",
-        "#e1b990",
-        "1512"
+        "region-fractsidus",
+        "Фракцидус",
+        "Fractsidus",
+        "#c06c85",
+        "1608"
       ],
       [
-        "region-unknown",
-        "Неизвестно",
-        "Unknown",
+        "region-night-city",
+        "Найт-Сити",
+        "Night City",
         "#b0b8c2",
-        "1501"
+        "1511"
       ]
     ]
   },

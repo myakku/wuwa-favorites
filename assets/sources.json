@@ -833,5 +833,532 @@
       "local": "assets/badges/weapon-5.webp",
       "url": "https://raw.githubusercontent.com/DommyMM/wuwabuild/main/public/assets/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconNorMagic.webp"
     }
+  },
+  "factionAudit": {
+    "checked": "2026-12-08",
+    "profileFields": {
+      "1102": {
+        "name": "Sanhua",
+        "country": "Huanglong",
+        "affiliation": "Jinzhou"
+      },
+      "1103": {
+        "name": "Baizhi",
+        "country": "Huanglong",
+        "affiliation": "Jinzhou"
+      },
+      "1104": {
+        "name": "Lingyang",
+        "country": "Huanglong",
+        "affiliation": "Jinzhou"
+      },
+      "1105": {
+        "name": "Zhezhi",
+        "country": "Huanglong",
+        "affiliation": "Jinzhou"
+      },
+      "1106": {
+        "name": "Youhu",
+        "country": "Huanglong",
+        "affiliation": "Chongzhou"
+      },
+      "1107": {
+        "name": "Carlotta",
+        "country": "Ragunna",
+        "affiliation": "The Montelli Family"
+      },
+      "1108": {
+        "name": "Hiyuki",
+        "country": "Ashinohara",
+        "affiliation": "Miko of Flaming Sakura"
+      },
+      "1109": {
+        "name": "Lucilla",
+        "country": "New Federation",
+        "affiliation": "Startorch Academy"
+      },
+      "1110": {
+        "name": "Suisui",
+        "country": "Huanglong",
+        "affiliation": "Zhaoming Commerce Guild"
+      },
+      "1202": {
+        "name": "Chixia",
+        "country": "Huanglong",
+        "affiliation": "Jinzhou"
+      },
+      "1203": {
+        "name": "Encore",
+        "country": "New Federation",
+        "affiliation": "The Black Shores"
+      },
+      "1204": {
+        "name": "Mortefi",
+        "country": "New Federation",
+        "affiliation": "Jinzhou"
+      },
+      "1205": {
+        "name": "Changli",
+        "country": "Huanglong",
+        "affiliation": "Jinzhou"
+      },
+      "1206": {
+        "name": "Brant",
+        "country": "Rinascita",
+        "affiliation": "Troupe of Fools"
+      },
+      "1207": {
+        "name": "Lupa",
+        "country": "Rinascita",
+        "affiliation": "Septimont"
+      },
+      "1208": {
+        "name": "Galbrena",
+        "country": "Rinascita",
+        "affiliation": "The Black Shores"
+      },
+      "1209": {
+        "name": "Mornye",
+        "country": "New Federation",
+        "affiliation": "Spacetrek Collective"
+      },
+      "1210": {
+        "name": "Aemeath",
+        "country": "Lahai-Roi",
+        "affiliation": "Startorch Academy"
+      },
+      "1211": {
+        "name": "Denia",
+        "country": "▉█",
+        "affiliation": "<s>Fractsidus</s>"
+      },
+      "1212": {
+        "name": "Jingran",
+        "country": "Huanglong",
+        "affiliation": "Nethermancer"
+      },
+      "1301": {
+        "name": "Calcharo",
+        "country": "New Federation",
+        "affiliation": "\"Ghost Hounds\""
+      },
+      "1302": {
+        "name": "Yinlin",
+        "country": "Huanglong",
+        "affiliation": "Jinzhou"
+      },
+      "1303": {
+        "name": "Yuanwu",
+        "country": "Huanglong",
+        "affiliation": "Jinzhou"
+      },
+      "1304": {
+        "name": "Jinhsi",
+        "country": "Huanglong",
+        "affiliation": "Jinzhou"
+      },
+      "1305": {
+        "name": "Xiangli Yao",
+        "country": "Huanglong",
+        "affiliation": "Jinzhou"
+      },
+      "1306": {
+        "name": "Augusta",
+        "country": "Rinascita",
+        "affiliation": "Septimont"
+      },
+      "1307": {
+        "name": "Buling",
+        "country": "Huanglong",
+        "affiliation": "Black Shores"
+      },
+      "1308": {
+        "name": "Rebecca",
+        "country": "Unknown",
+        "affiliation": "Unknown"
+      },
+      "1309": {
+        "name": "Rover: Electro",
+        "country": "Unknown",
+        "affiliation": "Unknown"
+      },
+      "1310": {
+        "name": "Rover: Electro",
+        "country": "Unknown",
+        "affiliation": "Unknown"
+      },
+      "1311": {
+        "name": "Hsin",
+        "country": "Unknown",
+        "affiliation": "Mengzhou City Hall"
+      },
+      "1312": {
+        "name": "Suoming",
+        "country": "Mengzhou",
+        "affiliation": "Ten Seals Covenant; Mengzhou - Ministry of Sentinel Affairs"
+      },
+      "1402": {
+        "name": "Yangyang",
+        "country": "Huanglong",
+        "affiliation": "Jinzhou"
+      },
+      "1403": {
+        "name": "Aalto",
+        "country": "New Federation",
+        "affiliation": "The Black Shores"
+      },
+      "1404": {
+        "name": "Jiyan",
+        "country": "Huanglong",
+        "affiliation": "Jinzhou"
+      },
+      "1405": {
+        "name": "Jianxin",
+        "country": "Huanglong",
+        "affiliation": "Jinzhou"
+      },
+      "1406": {
+        "name": "Rover: Aero",
+        "country": "Unknown",
+        "affiliation": "Unknown"
+      },
+      "1407": {
+        "name": "Ciaccona",
+        "country": "Rinascita",
+        "affiliation": "Ragunna"
+      },
+      "1408": {
+        "name": "Rover: Aero",
+        "country": "Unknown",
+        "affiliation": "Unknown"
+      },
+      "1409": {
+        "name": "Cartethyia",
+        "country": "Rinascita",
+        "affiliation": "Ragunna"
+      },
+      "1410": {
+        "name": "Iuno",
+        "country": "Rinascita",
+        "affiliation": "Septimont"
+      },
+      "1411": {
+        "name": "Qiuyuan",
+        "country": "Huanglong",
+        "affiliation": "Mingting"
+      },
+      "1412": {
+        "name": "Sigrika",
+        "country": "Lahai-Roi",
+        "affiliation": "Roya Tribe"
+      },
+      "1413": {
+        "name": "Qingxiao",
+        "country": "Huanglong",
+        "affiliation": "Ministry of War"
+      },
+      "1501": {
+        "name": "Rover: Spectro",
+        "country": "Unknown",
+        "affiliation": "Unknown"
+      },
+      "1502": {
+        "name": "Rover: Spectro",
+        "country": "Unknown",
+        "affiliation": "Unknown"
+      },
+      "1503": {
+        "name": "Verina",
+        "country": "New Federation",
+        "affiliation": "Jinzhou"
+      },
+      "1504": {
+        "name": "Lumi",
+        "country": "Huanglong",
+        "affiliation": "Lollo Logistics"
+      },
+      "1505": {
+        "name": "Shorekeeper",
+        "country": "The Black Shores",
+        "affiliation": "The Black Shores"
+      },
+      "1506": {
+        "name": "Phoebe",
+        "country": "Rinascita",
+        "affiliation": "Order of the Deep"
+      },
+      "1507": {
+        "name": "Zani",
+        "country": "Rinascita",
+        "affiliation": "The Montelli Family"
+      },
+      "1508": {
+        "name": "Chisa",
+        "country": "Ashinohara",
+        "affiliation": "Startorch Academy"
+      },
+      "1509": {
+        "name": "Lynae",
+        "country": "New Federation",
+        "affiliation": "Startorch Academy"
+      },
+      "1510": {
+        "name": "Luuk Herssen",
+        "country": "New Federation",
+        "affiliation": "Startorch Academy"
+      },
+      "1511": {
+        "name": "Lucy",
+        "country": "Unknown",
+        "affiliation": "Lahai-Roi"
+      },
+      "1512": {
+        "name": "Lily",
+        "country": "<s>Federated Cities</s>",
+        "affiliation": "<s>Clotho Doctors Alliance</s>"
+      },
+      "1601": {
+        "name": "Taoqi",
+        "country": "Huanglong",
+        "affiliation": "Jinzhou"
+      },
+      "1602": {
+        "name": "Danjin",
+        "country": "Huanglong",
+        "affiliation": "Jinzhou"
+      },
+      "1603": {
+        "name": "Camellya",
+        "country": "Unknown",
+        "affiliation": "The Black Shores"
+      },
+      "1604": {
+        "name": "Rover: Havoc",
+        "country": "Unknown",
+        "affiliation": "Unknown"
+      },
+      "1605": {
+        "name": "Rover: Havoc",
+        "country": "Unknown",
+        "affiliation": "Unknown"
+      },
+      "1606": {
+        "name": "Roccia",
+        "country": "Rinascita",
+        "affiliation": "Troupe of Fools"
+      },
+      "1607": {
+        "name": "Cantarella",
+        "country": "Rinascita",
+        "affiliation": "The Fisalia Family"
+      },
+      "1608": {
+        "name": "Phrolova",
+        "country": "Unknown",
+        "affiliation": "The Fractsidus"
+      },
+      "1610": {
+        "name": "Yangyang: Xuanling",
+        "country": "Huanglong",
+        "affiliation": "Ministry of War"
+      }
+    },
+    "groups": {
+      "huanglong": [
+        "1102",
+        "1103",
+        "1104",
+        "1105",
+        "1106",
+        "1110",
+        "1202",
+        "1204",
+        "1205",
+        "1212",
+        "1302",
+        "1303",
+        "1304",
+        "1305",
+        "1311",
+        "1312",
+        "1402",
+        "1404",
+        "1405",
+        "1411",
+        "1413",
+        "1503",
+        "1504",
+        "1601",
+        "1602",
+        "1610"
+      ],
+      "rinascita": [
+        "1107",
+        "1206",
+        "1207",
+        "1306",
+        "1407",
+        "1409",
+        "1410",
+        "1506",
+        "1507",
+        "1606",
+        "1607"
+      ],
+      "lahai-roi": [
+        "1109",
+        "1209",
+        "1210",
+        "1211",
+        "1412",
+        "1508",
+        "1509",
+        "1510"
+      ],
+      "new-federation": [
+        "1301",
+        "1512"
+      ],
+      "ashinohara": [
+        "1108"
+      ],
+      "black-shores": [
+        "1203",
+        "1208",
+        "1307",
+        "1403",
+        "1505",
+        "1603",
+        "rover"
+      ],
+      "fractsidus": [
+        "1608"
+      ],
+      "night-city": [
+        "1308",
+        "1511"
+      ]
+    },
+    "references": {
+      "lahaiRoi": "https://wutheringwaves.fandom.com/wiki/Lahai-Roi",
+      "startorch": "https://wutheringwaves.fandom.com/wiki/Startorch_Academy",
+      "spacetrek": "https://wutheringwaves.fandom.com/wiki/Spacetrek_Collective",
+      "rover": "https://wuthering.th.gl/db/stories/story_100012",
+      "lily": "https://wuwa.wiki/en/codex/resonators/1512",
+      "denia": "https://wuwa.wiki/en/codex/resonators/1211",
+      "collaboration": "https://wuwa-atlas.github.io/en/"
+    },
+    "notes": {
+      "lily": "Federated Cities are grouped under New Federation at the project owner’s request.",
+      "denia": "Grouped with Startorch Academy in Lahai-Roi. Fractsidus is crossed out in the profile.",
+      "nightCity": "The two Cyberpunk crossover characters share a Night City panel. Lucy’s game profile lists Lahai-Roi.",
+      "rover": "Grouped with the Black Shores, which Rover founded in the main story.",
+      "jinzhou": "Mortefi and Verina are affiliated with Jinzhou. Hsin is affiliated with Mengzhou City Hall.",
+      "lahaiRoi": "Startorch Academy, Spacetrek Collective and the Roya Tribe share Lahai-Roi."
+    }
+  },
+  "outfits": {
+    "catalog": "https://wuwa-today.vercel.app/outfits",
+    "assets": [
+      {
+        "owner": "1102",
+        "id": "exorcistic-adjuration",
+        "en": "Exorcistic Adjuration",
+        "ru": "Exorcistic Adjuration",
+        "art": "assets/outfits/1102-exorcistic-adjuration.webp",
+        "page": "https://skowt.cc/a/6NFhdGNYH",
+        "url": "https://pack.skowt.cc/asset/01a07538-a2dc-7219-b2c2-e7d9fb28df20-preview.webp"
+      },
+      {
+        "owner": "1107",
+        "id": "splashing-summer",
+        "en": "Splashing Summer",
+        "ru": "Splashing Summer",
+        "art": "assets/outfits/1107-splashing-summer.webp",
+        "page": "https://skowt.cc/a/G7eqNbzOj",
+        "url": "https://pack.skowt.cc/asset/01a221eb-f5ea-76ea-bc22-aa464e16ee50-preview.webp"
+      },
+      {
+        "owner": "1108",
+        "id": "lune-noire",
+        "en": "Lune Noire",
+        "ru": "Lune Noire",
+        "art": "assets/outfits/1108-lune-noire.webp",
+        "page": "https://skowt.cc/a/b3oj2VVs8",
+        "url": "https://pack.skowt.cc/asset/01a1e942-4028-75ed-80a9-43a61ab88060-preview.webp"
+      },
+      {
+        "owner": "1205",
+        "id": "laurel-nymph",
+        "en": "Laurel Nymph",
+        "ru": "Laurel Nymph",
+        "art": "assets/outfits/1205-laurel-nymph.webp",
+        "page": "https://skowt.cc/a/HJGLc22lj",
+        "url": "https://pack.skowt.cc/asset/01a071ae-d7ae-7430-bc95-dfb8f576075d-preview.webp"
+      },
+      {
+        "owner": "1209",
+        "id": "plush-dream",
+        "en": "Plush Dream",
+        "ru": "Plush Dream",
+        "art": "assets/outfits/1209-plush-dream.webp",
+        "page": "https://skowt.cc/a/iFTg0jW9A",
+        "url": "https://pack.skowt.cc/asset/01a1e968-229f-76bf-9a58-dbc8d4ba6183-preview.webp"
+      },
+      {
+        "owner": "1304",
+        "id": "peach-blossom",
+        "en": "Peach Blossom",
+        "ru": "Peach Blossom",
+        "art": "assets/outfits/1304-peach-blossom.webp",
+        "page": "https://skowt.cc/a/Y4LFQtHYr",
+        "url": "https://pack.skowt.cc/asset/01a071ab-3a60-702e-a179-2255b071ba42-preview.webp"
+      },
+      {
+        "owner": "rover-female",
+        "id": "perpetual-spark",
+        "en": "Perpetual Spark",
+        "ru": "Perpetual Spark",
+        "art": "assets/outfits/rover-female-perpetual-spark.webp",
+        "page": "https://skowt.cc/a/UaHNvnuRD",
+        "url": "https://pack.skowt.cc/asset/01a1e95d-abb1-773b-ba26-bf0ad6cb41b6-preview.webp"
+      },
+      {
+        "owner": "rover-male",
+        "id": "perpetual-spark",
+        "en": "Perpetual Spark",
+        "ru": "Perpetual Spark",
+        "art": "assets/outfits/rover-male-perpetual-spark.webp",
+        "page": "https://skowt.cc/a/yLwRF99jx",
+        "url": "https://pack.skowt.cc/asset/01a1e95c-90f5-74ed-93f6-2302cd3e113f-preview.webp"
+      },
+      {
+        "owner": "1507",
+        "id": "downtown-repose",
+        "en": "Downtown Repose",
+        "ru": "Downtown Repose",
+        "art": "assets/outfits/1507-downtown-repose.webp",
+        "page": "https://skowt.cc/a/P6mVRNRu4",
+        "url": "https://pack.skowt.cc/asset/01a1f37b-4455-764d-8046-2e3c51e1a178-preview.webp"
+      },
+      {
+        "owner": "1508",
+        "id": "peach-parfait",
+        "en": "Peach Parfait",
+        "ru": "Peach Parfait",
+        "art": "assets/outfits/1508-peach-parfait.webp",
+        "page": "https://skowt.cc/a/cbdu0vUL1",
+        "url": "https://pack.skowt.cc/asset/01a1f350-b9bf-764c-8172-704dc59ff088-preview.webp"
+      },
+      {
+        "owner": "1509",
+        "id": "peppermint",
+        "en": "Peppermint",
+        "ru": "Peppermint",
+        "art": "assets/outfits/1509-peppermint.webp",
+        "page": "https://skowt.cc/a/4llbVHtQO",
+        "url": "https://pack.skowt.cc/asset/01a1e968-4e55-7240-8fce-dcbfaaa79383-preview.webp"
+      }
+    ]
   }
 }
