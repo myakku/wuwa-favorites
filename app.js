@@ -350,29 +350,20 @@ function drawPanel(index, art, icon) {
   const compact = modes[mode].rows.length > 1;
   const region = mode === 'regions';
   const weapon = mode === 'weapons';
-  const genshinStyle = region || weapon;
   const centerX = x+width/2;
   ctx.save();
   ctx.beginPath();
   ctx.roundRect(x,y,width,height,compact ? 20 : layout.radius);
   ctx.clip();
-  ctx.fillStyle = genshinStyle ? '#191921' : '#18191b';
+  ctx.fillStyle = '#18191b';
   ctx.fillRect(x,y,width,height);
   const background = ctx.createLinearGradient(0,y,0,y+height);
-  if (genshinStyle) {
-    background.addColorStop(0,'#1b202c');
-    background.addColorStop(.54,color);
-    background.addColorStop(1,'#181721');
-    ctx.globalAlpha = .31;
-  } else {
-    background.addColorStop(0,'#141517');
-    background.addColorStop(.36,'#292a2d');
-    background.addColorStop(1,'#17181a');
-  }
+  background.addColorStop(0,'#141517');
+  background.addColorStop(.36,'#292a2d');
+  background.addColorStop(1,'#17181a');
   ctx.fillStyle = background;
   ctx.fillRect(x,y,width,height);
-  ctx.globalAlpha = 1;
-  if (!genshinStyle) drawPanelStars(index,panel,color);
+  drawPanelStars(index,panel,color);
 
   const character = byId.get(selection[id]);
   if (art) {
@@ -393,8 +384,8 @@ function drawPanel(index, art, icon) {
   }
   const fadeStart = y+height*.78;
   const shade = ctx.createLinearGradient(0,fadeStart,0,y+height);
-  shade.addColorStop(0,'#09162b00');
-  shade.addColorStop(1,genshinStyle ? '#09162bcc' : '#0e0e10cc');
+  shade.addColorStop(0,'#0e0e1000');
+  shade.addColorStop(1,'#0e0e10cc');
   ctx.fillStyle = shade;
   ctx.fillRect(x,fadeStart,width,y+height-fadeStart);
 
@@ -409,7 +400,7 @@ function drawPanel(index, art, icon) {
     } else {
       ctx.beginPath();
       ctx.arc(centerX,badgeY,radius+(region ? 13 : 8),0,Math.PI*2);
-      ctx.fillStyle = region ? '#1b262ded' : '#1c1d20ed';
+      ctx.fillStyle = '#1c1d20ed';
       ctx.fill();
       ctx.strokeStyle = color;
       ctx.lineWidth = 2;
@@ -432,13 +423,12 @@ function drawPanel(index, art, icon) {
   const label = panelName(id);
   const labelWidth = Math.min(width-20,ctx.measureText(label).width+24);
   const labelY = region ? badgeY+101 : badgeY+(icon ? radius+36 : 0);
+  ctx.fillStyle = '#17181bec';
   if (region) {
-    ctx.fillStyle = '#22363eed';
     ctx.fillRect(x+5,labelY-16,width-10,32);
   } else {
     ctx.beginPath();
     ctx.roundRect(centerX-labelWidth/2,labelY-17,labelWidth,34,11);
-    ctx.fillStyle = weapon ? '#09162be8' : '#17181bec';
     ctx.fill();
   }
   ctx.fillStyle = region ? '#f0f8f6' : '#edf6ff';
@@ -473,13 +463,13 @@ async function paint() {
     for (const src of imageCache.keys()) {
       if (src.startsWith('assets/outfits/') && !visibleOutfits.has(src)) imageCache.delete(src);
     }
-    ctx.fillStyle = mode === 'elements' ? '#0d0e10' : '#0a1422';
+    ctx.fillStyle = '#0d0e10';
     ctx.fillRect(0,0,canvas.width,canvas.height);
     results.forEach(({art,icon},index)=>drawPanel(index,art,icon));
     ctx.save();
     const site = 'https://myakku.github.io/wuwa-favorites/';
     ctx.font = '600 23px system-ui';
-    ctx.fillStyle = mode === 'elements' ? '#dededb' : '#d4e5e3';
+    ctx.fillStyle = '#dededb';
     ctx.textAlign = 'right';
     ctx.fillText(site,canvas.width-layout.margin,canvas.height-16);
     ctx.restore();
