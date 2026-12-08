@@ -327,7 +327,7 @@ function drawPanelStars(index, {x,y,width,height}, color) {
     const depth = next() ** 1.65;
     const starY = y + 13 + depth * (height-26);
     const radius = 1 + next() * 1.5;
-    ctx.globalAlpha = (.38 + next() * .34) * (1-depth*.52);
+    ctx.globalAlpha = (.58 + next() * .33) * (1-depth*.43);
     ctx.beginPath();
     if (i%8===0) {
       const arm = radius*2.35;
@@ -356,7 +356,7 @@ function drawPanel(index, art, icon) {
   ctx.beginPath();
   ctx.roundRect(x,y,width,height,compact ? 20 : layout.radius);
   ctx.clip();
-  ctx.fillStyle = genshinStyle ? '#191921' : '#132136';
+  ctx.fillStyle = genshinStyle ? '#191921' : '#18191b';
   ctx.fillRect(x,y,width,height);
   const background = ctx.createLinearGradient(0,y,0,y+height);
   if (genshinStyle) {
@@ -365,10 +365,9 @@ function drawPanel(index, art, icon) {
     background.addColorStop(1,'#181721');
     ctx.globalAlpha = .31;
   } else {
-    background.addColorStop(0,'#182b4475');
-    background.addColorStop(.20,color+'c4');
-    background.addColorStop(.39,color+'75');
-    background.addColorStop(1,'#10203475');
+    background.addColorStop(0,'#141517');
+    background.addColorStop(.36,'#292a2d');
+    background.addColorStop(1,'#17181a');
   }
   ctx.fillStyle = background;
   ctx.fillRect(x,y,width,height);
@@ -395,7 +394,7 @@ function drawPanel(index, art, icon) {
   const fadeStart = y+height*.78;
   const shade = ctx.createLinearGradient(0,fadeStart,0,y+height);
   shade.addColorStop(0,'#09162b00');
-  shade.addColorStop(1,'#09162bcc');
+  shade.addColorStop(1,genshinStyle ? '#09162bcc' : '#0e0e10cc');
   ctx.fillStyle = shade;
   ctx.fillRect(x,fadeStart,width,y+height-fadeStart);
 
@@ -410,7 +409,7 @@ function drawPanel(index, art, icon) {
     } else {
       ctx.beginPath();
       ctx.arc(centerX,badgeY,radius+(region ? 13 : 8),0,Math.PI*2);
-      ctx.fillStyle = region ? '#1b262ded' : '#09162bdf';
+      ctx.fillStyle = region ? '#1b262ded' : '#1c1d20ed';
       ctx.fill();
       ctx.strokeStyle = color;
       ctx.lineWidth = 2;
@@ -439,7 +438,7 @@ function drawPanel(index, art, icon) {
   } else {
     ctx.beginPath();
     ctx.roundRect(centerX-labelWidth/2,labelY-17,labelWidth,34,11);
-    ctx.fillStyle = '#09162be8';
+    ctx.fillStyle = weapon ? '#09162be8' : '#17181bec';
     ctx.fill();
   }
   ctx.fillStyle = region ? '#f0f8f6' : '#edf6ff';
@@ -474,13 +473,13 @@ async function paint() {
     for (const src of imageCache.keys()) {
       if (src.startsWith('assets/outfits/') && !visibleOutfits.has(src)) imageCache.delete(src);
     }
-    ctx.fillStyle = '#0a1422';
+    ctx.fillStyle = mode === 'elements' ? '#0d0e10' : '#0a1422';
     ctx.fillRect(0,0,canvas.width,canvas.height);
     results.forEach(({art,icon},index)=>drawPanel(index,art,icon));
     ctx.save();
     const site = 'https://myakku.github.io/wuwa-favorites/';
     ctx.font = '600 23px system-ui';
-    ctx.fillStyle = '#d4e5e3';
+    ctx.fillStyle = mode === 'elements' ? '#dededb' : '#d4e5e3';
     ctx.textAlign = 'right';
     ctx.fillText(site,canvas.width-layout.margin,canvas.height-16);
     ctx.restore();
