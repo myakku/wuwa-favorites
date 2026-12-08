@@ -18,7 +18,7 @@ globalThis.WUWA_CATALOG = {
           "id": "exorcistic-adjuration",
           "ru": "Exorcistic Adjuration",
           "en": "Exorcistic Adjuration",
-          "art": "assets/outfits/1102-exorcistic-adjuration.webp"
+          "art": "assets/outfits/1102-exorcistic-adjuration.png"
         }
       ]
     },
@@ -91,7 +91,7 @@ globalThis.WUWA_CATALOG = {
           "id": "splashing-summer",
           "ru": "Splashing Summer",
           "en": "Splashing Summer",
-          "art": "assets/outfits/1107-splashing-summer.webp"
+          "art": "assets/outfits/1107-splashing-summer.png"
         }
       ]
     },
@@ -112,7 +112,7 @@ globalThis.WUWA_CATALOG = {
           "id": "lune-noire",
           "ru": "Lune Noire",
           "en": "Lune Noire",
-          "art": "assets/outfits/1108-lune-noire.webp"
+          "art": "assets/outfits/1108-lune-noire.png"
         }
       ]
     },
@@ -198,7 +198,7 @@ globalThis.WUWA_CATALOG = {
           "id": "laurel-nymph",
           "ru": "Laurel Nymph",
           "en": "Laurel Nymph",
-          "art": "assets/outfits/1205-laurel-nymph.webp"
+          "art": "assets/outfits/1205-laurel-nymph.png"
         }
       ]
     },
@@ -258,7 +258,7 @@ globalThis.WUWA_CATALOG = {
           "id": "plush-dream",
           "ru": "Plush Dream",
           "en": "Plush Dream",
-          "art": "assets/outfits/1209-plush-dream.webp"
+          "art": "assets/outfits/1209-plush-dream.png"
         }
       ]
     },
@@ -357,7 +357,7 @@ globalThis.WUWA_CATALOG = {
           "id": "peach-blossom",
           "ru": "Peach Blossom",
           "en": "Peach Blossom",
-          "art": "assets/outfits/1304-peach-blossom.webp"
+          "art": "assets/outfits/1304-peach-blossom.png"
         }
       ]
     },
@@ -434,7 +434,7 @@ globalThis.WUWA_CATALOG = {
           "id": "perpetual-spark",
           "ru": "Perpetual Spark",
           "en": "Perpetual Spark",
-          "art": "assets/outfits/rover-male-perpetual-spark.webp"
+          "art": "assets/outfits/rover-male-perpetual-spark.png"
         }
       ]
     },
@@ -459,7 +459,7 @@ globalThis.WUWA_CATALOG = {
           "id": "perpetual-spark",
           "ru": "Perpetual Spark",
           "en": "Perpetual Spark",
-          "art": "assets/outfits/rover-female-perpetual-spark.webp"
+          "art": "assets/outfits/rover-female-perpetual-spark.png"
         }
       ]
     },
@@ -562,7 +562,7 @@ globalThis.WUWA_CATALOG = {
           "id": "perpetual-spark",
           "ru": "Perpetual Spark",
           "en": "Perpetual Spark",
-          "art": "assets/outfits/rover-male-perpetual-spark.webp"
+          "art": "assets/outfits/rover-male-perpetual-spark.png"
         }
       ]
     },
@@ -600,7 +600,7 @@ globalThis.WUWA_CATALOG = {
           "id": "perpetual-spark",
           "ru": "Perpetual Spark",
           "en": "Perpetual Spark",
-          "art": "assets/outfits/rover-female-perpetual-spark.webp"
+          "art": "assets/outfits/rover-female-perpetual-spark.png"
         }
       ]
     },
@@ -690,7 +690,7 @@ globalThis.WUWA_CATALOG = {
           "id": "perpetual-spark",
           "ru": "Perpetual Spark",
           "en": "Perpetual Spark",
-          "art": "assets/outfits/rover-male-perpetual-spark.webp"
+          "art": "assets/outfits/rover-male-perpetual-spark.png"
         }
       ]
     },
@@ -715,7 +715,7 @@ globalThis.WUWA_CATALOG = {
           "id": "perpetual-spark",
           "ru": "Perpetual Spark",
           "en": "Perpetual Spark",
-          "art": "assets/outfits/rover-female-perpetual-spark.webp"
+          "art": "assets/outfits/rover-female-perpetual-spark.png"
         }
       ]
     },
@@ -788,7 +788,7 @@ globalThis.WUWA_CATALOG = {
           "id": "downtown-repose",
           "ru": "Downtown Repose",
           "en": "Downtown Repose",
-          "art": "assets/outfits/1507-downtown-repose.webp"
+          "art": "assets/outfits/1507-downtown-repose.png"
         }
       ]
     },
@@ -809,7 +809,7 @@ globalThis.WUWA_CATALOG = {
           "id": "peach-parfait",
           "ru": "Peach Parfait",
           "en": "Peach Parfait",
-          "art": "assets/outfits/1508-peach-parfait.webp"
+          "art": "assets/outfits/1508-peach-parfait.png"
         }
       ]
     },
@@ -830,7 +830,7 @@ globalThis.WUWA_CATALOG = {
           "id": "peppermint",
           "ru": "Peppermint",
           "en": "Peppermint",
-          "art": "assets/outfits/1509-peppermint.webp"
+          "art": "assets/outfits/1509-peppermint.png"
         }
       ]
     },
@@ -933,7 +933,7 @@ globalThis.WUWA_CATALOG = {
           "id": "perpetual-spark",
           "ru": "Perpetual Spark",
           "en": "Perpetual Spark",
-          "art": "assets/outfits/rover-female-perpetual-spark.webp"
+          "art": "assets/outfits/rover-female-perpetual-spark.png"
         }
       ]
     },
@@ -958,7 +958,7 @@ globalThis.WUWA_CATALOG = {
           "id": "perpetual-spark",
           "ru": "Perpetual Spark",
           "en": "Perpetual Spark",
-          "art": "assets/outfits/rover-male-perpetual-spark.webp"
+          "art": "assets/outfits/rover-male-perpetual-spark.png"
         }
       ]
     },
@@ -1035,7 +1035,7 @@ globalThis.WUWA_CATALOG = {
               "id": "perpetual-spark",
               "ru": "Perpetual Spark",
               "en": "Perpetual Spark",
-              "art": "assets/outfits/rover-male-perpetual-spark.webp"
+              "art": "assets/outfits/rover-male-perpetual-spark.png"
             }
           ]
         },
@@ -1048,7 +1048,7 @@ globalThis.WUWA_CATALOG = {
               "id": "perpetual-spark",
               "ru": "Perpetual Spark",
               "en": "Perpetual Spark",
-              "art": "assets/outfits/rover-female-perpetual-spark.webp"
+              "art": "assets/outfits/rover-female-perpetual-spark.png"
             }
           ]
         }
