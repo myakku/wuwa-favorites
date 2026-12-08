@@ -40,12 +40,21 @@ let lang = saved?.lang === 'en' ? 'en' : 'ru';
 const savedMode = saved?.mode;
 let mode = Object.hasOwn(modes,savedMode) ? savedMode : 'elements';
 const savedActive = saved?.activeByMode ?? {elements:saved?.active};
+const mergedRegions = ['region-ashinohara','region-fractsidus','region-night-city'];
+const savedSelection = {...saved?.selection};
+if (!Object.hasOwn(savedSelection,'region-other')) {
+  const previous = [savedActive.regions,...mergedRegions].find(id=>
+    mergedRegions.includes(id) && belongs(byId.get(savedSelection[id]),'regions','region-other')
+  );
+  if (previous) savedSelection['region-other'] = savedSelection[previous];
+}
 const activeByMode = Object.fromEntries(Object.entries(modes).map(([id,{panels}])=>[
-  id, panels.some(([panel])=>panel===savedActive[id]) ? savedActive[id] : panels[0][0]
+  id, id === 'regions' && mergedRegions.includes(savedActive[id]) ? 'region-other' :
+    panels.some(([panel])=>panel===savedActive[id]) ? savedActive[id] : panels[0][0]
 ]));
 let active = activeByMode[mode];
 const selection = Object.fromEntries(Object.entries(modes).flatMap(([type,{panels}])=>panels.map(([id,,,,starter])=>{
-  const selected = Object.hasOwn(saved?.selection ?? {},id) ? saved.selection[id] : starter;
+  const selected = Object.hasOwn(savedSelection,id) ? savedSelection[id] : starter;
   const candidate = type === 'weapons' && byId.get(selected)?.roverAppearance ? 'rover' : selected;
   return [id,candidate === null || belongs(byId.get(candidate),type,id) ? candidate : starter];
 })));
@@ -53,6 +62,15 @@ const adjustments = saved?.adjustments && typeof saved.adjustments === 'object' 
   ? saved.adjustments : {};
 const outfitSelections = saved?.outfitSelections && typeof saved.outfitSelections === 'object' && !Array.isArray(saved.outfitSelections)
   ? saved.outfitSelections : {};
+for (const settings of [adjustments,outfitSelections]) {
+  for (const [setting,value] of Object.entries(settings)) {
+    const separator = setting.indexOf(':');
+    if (!mergedRegions.includes(setting.slice(0,separator))) continue;
+    const migrated = 'region-other' + setting.slice(separator);
+    if (!Object.hasOwn(settings,migrated)) settings[migrated] = value;
+    delete settings[setting];
+  }
+}
 const appearanceSelections = {
   'weapon-2':byId.get(saved?.selection?.['weapon-2'])?.roverAppearance,
   ...saved?.appearanceSelections
@@ -67,13 +85,43 @@ const cropInputs = ['crop-x','crop-y','crop-zoom'].map($);
 const autoFrame = [0,0,100];
 
 const cropCache = new WeakMap();
-// Face center and width measured on the artwork used in the starter collages.
-const starterFraming = {
-  1107:[.52,.33,.15], 1205:[.46,.33,.15], 1302:[.51,.34,.14],
-  1404:[.35,.30,.15], 1304:[.48,.34,.15], 1603:[.53,.34,.15],
-  1210:[.47,.31,.14], 1509:[.42,.34,.14], 1508:[.57,.36,.15],
-  1505:[.36,.35,.063], 1512:[.50,.34,.16], 1501:[.50,.34,.16],
-  1306:[.54,.35,.13], 1206:[.51,.32,.16], 1507:[.55,.33,.15]
+// Face center and width as fractions of the uncropped portrait.
+const portraitFraming = {
+  1102:[.51,.33,.17], 1103:[.48,.35,.16], 1104:[.62,.31,.16],
+  1105:[.49,.34,.17], 1106:[.55,.175,.135], 1107:[.52,.33,.15],
+  1108:[.55,.32,.16], 1109:[.51,.36,.17], 1110:[.68,.105,.15],
+  1202:[.53,.32,.16], 1203:[.51,.40,.17], 1204:[.52,.32,.16],
+  1205:[.46,.33,.15], 1206:[.51,.32,.16], 1207:[.52,.38,.16],
+  1208:[.55,.31,.16], 1209:[.50,.34,.16], 1210:[.47,.31,.14],
+  1211:[.54,.35,.15], 1212:[.52,.37,.15], 1301:[.39,.31,.16],
+  1302:[.51,.34,.14], 1303:[.53,.31,.16], 1304:[.48,.34,.15],
+  1305:[.50,.31,.17], 1306:[.54,.35,.17], 1307:[.47,.34,.16],
+  1308:[.58,.33,.17], 1309:[.50,.34,.16], 1310:[.46,.34,.16],
+  1311:[.53,.31,.16], 1312:[.54,.35,.16], 1402:[.50,.36,.16],
+  1403:[.55,.30,.16], 1404:[.35,.30,.15], 1405:[.50,.37,.16],
+  1406:[.50,.34,.16], 1407:[.54,.38,.16], 1408:[.46,.34,.16],
+  1409:[.52,.36,.15], 1410:[.54,.34,.16], 1411:[.52,.33,.16],
+  1412:[.51,.33,.16], 1413:[.55,.38,.16], 1501:[.50,.34,.16],
+  1502:[.46,.34,.16], 1503:[.51,.41,.16], 1504:[.48,.35,.16],
+  1505:[.685,.175,.145], 1506:[.52,.38,.16], 1507:[.55,.33,.15],
+  1508:[.57,.36,.15], 1509:[.42,.34,.14], 1510:[.54,.35,.16],
+  1511:[.52,.34,.16], 1512:[.50,.34,.16], 1601:[.51,.34,.16],
+  1602:[.41,.36,.16], 1603:[.53,.34,.15], 1604:[.46,.34,.16],
+  1605:[.50,.34,.16], 1606:[.48,.43,.16], 1607:[.52,.36,.16],
+  1608:[.54,.37,.16], 1610:[.55,.166,.14]
+};
+const outfitFraming = {
+  '1102:exorcistic-adjuration':[.46,.33,.075],
+  '1107:splashing-summer':[.48,.39,.066],
+  '1108:lune-noire':[.50,.38,.060],
+  '1205:laurel-nymph':[.40,.53,.065],
+  '1209:plush-dream':[.52,.44,.070],
+  '1304:peach-blossom':[.53,.29,.085],
+  '1507:downtown-repose':[.50,.28,.073],
+  '1508:peach-parfait':[.48,.35,.070],
+  '1509:peppermint':[.48,.39,.075],
+  'male:perpetual-spark':[.48,.24,.082],
+  'female:perpetual-spark':[.53,.23,.082]
 };
 const imageCache = new Map();
 let paintVersion = 0;
@@ -162,7 +210,8 @@ function imageFrom(src) {
 async function resolveArt(character, appearance, outfit) {
   try {
     const image = await imageFrom(outfit?.art ?? appearance?.art ?? character.art);
-    const frame = outfit ? undefined : starterFraming[appearance?.frameId ?? character.id];
+    const owner = appearance?.id ?? character.roverAppearance ?? character.id;
+    const frame = outfit ? outfitFraming[owner+':'+outfit.id] : portraitFraming[appearance?.frameId ?? character.id];
     return {image,face:frame ?? inferCrop(image)};
   } catch {
     return null;
@@ -299,28 +348,39 @@ function drawPanel(index, art, icon) {
   const panel = panelBounds(index);
   const {x,y,width,height} = panel;
   const compact = modes[mode].rows.length > 1;
+  const region = mode === 'regions';
+  const weapon = mode === 'weapons';
+  const genshinStyle = region || weapon;
   const centerX = x+width/2;
   ctx.save();
   ctx.beginPath();
   ctx.roundRect(x,y,width,height,compact ? 20 : layout.radius);
   ctx.clip();
-  ctx.fillStyle = '#132136';
+  ctx.fillStyle = genshinStyle ? '#191921' : '#132136';
   ctx.fillRect(x,y,width,height);
   const background = ctx.createLinearGradient(0,y,0,y+height);
-  background.addColorStop(0,'#182b4475');
-  background.addColorStop(.20,color+'c4');
-  background.addColorStop(.39,color+'75');
-  background.addColorStop(1,'#10203475');
+  if (genshinStyle) {
+    background.addColorStop(0,'#1b202c');
+    background.addColorStop(.54,color);
+    background.addColorStop(1,'#181721');
+    ctx.globalAlpha = .31;
+  } else {
+    background.addColorStop(0,'#182b4475');
+    background.addColorStop(.20,color+'c4');
+    background.addColorStop(.39,color+'75');
+    background.addColorStop(1,'#10203475');
+  }
   ctx.fillStyle = background;
   ctx.fillRect(x,y,width,height);
-  drawPanelStars(index,panel,color);
+  ctx.globalAlpha = 1;
+  if (!genshinStyle) drawPanelStars(index,panel,color);
 
   const character = byId.get(selection[id]);
   if (art) {
     const {image,face} = art;
     const [panX,panY,zoomPercent] = adjustment(id);
     const [anchorX,anchorY,faceWidth] = face ?? inferCrop(image);
-    const faceScale = width*(compact ? .28 : .46)/(image.naturalWidth*Math.max(.09,faceWidth));
+    const faceScale = width*(compact ? .28 : weapon ? .40 : .46)/(image.naturalWidth*Math.max(.09,faceWidth));
     const scale = Math.min(height*2.35/image.naturalHeight,faceScale)*zoomPercent/100;
     const panScale = compact ? .65 : 1;
     ctx.imageSmoothingQuality='high';
@@ -339,19 +399,32 @@ function drawPanel(index, art, icon) {
   ctx.fillStyle = shade;
   ctx.fillRect(x,fadeStart,width,y+height-fadeStart);
 
-  const badgeY = y+height*(compact ? .14 : .178);
-  const radius = Math.min(60,width*.28);
+  const badgeY = region ? 225 : weapon ? 126 : y+height*(compact ? .14 : .178);
+  const radius = region ? Math.min(70,width*.29) : weapon ? 54 : Math.min(60,width*.28);
   if (icon) {
-    ctx.beginPath();
-    ctx.arc(centerX,badgeY,radius+8,0,Math.PI*2);
-    ctx.fillStyle = '#09162bdf';
-    ctx.fill();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    ctx.save();
+    if (weapon) {
+      ctx.shadowColor = '#080711ee';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 3;
+    } else {
+      ctx.beginPath();
+      ctx.arc(centerX,badgeY,radius+(region ? 13 : 8),0,Math.PI*2);
+      ctx.fillStyle = region ? '#1b262ded' : '#09162bdf';
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      if (region) {
+        ctx.beginPath();
+        ctx.arc(centerX,badgeY,radius+3,0,Math.PI*2);
+        ctx.clip();
+      }
+    }
     const scale = 2*radius/Math.max(icon.naturalWidth,icon.naturalHeight);
     const w=icon.naturalWidth*scale, h=icon.naturalHeight*scale;
     ctx.drawImage(icon,centerX-w/2,badgeY-h/2,w,h);
+    ctx.restore();
   }
 
   ctx.font = '650 '+(compact ? 19 : 22)+'px system-ui';
@@ -359,12 +432,17 @@ function drawPanel(index, art, icon) {
   ctx.textBaseline = 'middle';
   const label = panelName(id);
   const labelWidth = Math.min(width-20,ctx.measureText(label).width+24);
-  const labelY = badgeY+(icon ? radius+36 : 0);
-  ctx.beginPath();
-  ctx.roundRect(centerX-labelWidth/2,labelY-17,labelWidth,34,11);
-  ctx.fillStyle = '#09162be8';
-  ctx.fill();
-  ctx.fillStyle = '#edf6ff';
+  const labelY = region ? badgeY+101 : badgeY+(icon ? radius+36 : 0);
+  if (region) {
+    ctx.fillStyle = '#22363eed';
+    ctx.fillRect(x+5,labelY-16,width-10,32);
+  } else {
+    ctx.beginPath();
+    ctx.roundRect(centerX-labelWidth/2,labelY-17,labelWidth,34,11);
+    ctx.fillStyle = '#09162be8';
+    ctx.fill();
+  }
+  ctx.fillStyle = region ? '#f0f8f6' : '#edf6ff';
   ctx.fillText(label,centerX,labelY,labelWidth-14);
 
   ctx.font = '600 '+(compact ? 20 : 24)+'px system-ui';
@@ -392,6 +470,10 @@ async function paint() {
     return {art,icon,character};
   })).then(results => {
     if (epoch !== paintVersion) return;
+    const visibleOutfits = new Set(panels().map(([id])=>selectedOutfit(id)?.art));
+    for (const src of imageCache.keys()) {
+      if (src.startsWith('assets/outfits/') && !visibleOutfits.has(src)) imageCache.delete(src);
+    }
     ctx.fillStyle = '#0a1422';
     ctx.fillRect(0,0,canvas.width,canvas.height);
     results.forEach(({art,icon},index)=>drawPanel(index,art,icon));

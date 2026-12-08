@@ -64,8 +64,7 @@ globalThis.WUWA_MODES = {
       "Faction"
     ],
     "rows": [
-      4,
-      4
+      6
     ],
     "panels": [
       [
@@ -73,56 +72,47 @@ globalThis.WUWA_MODES = {
         "Хуанлун",
         "Huanglong",
         "#b5bc83",
-        "1404"
+        "1404",
+        "assets/emblems/huanglong.webp"
       ],
       [
         "region-rinascita",
         "Ринашита",
         "Rinascita",
         "#82b2dd",
-        "1107"
+        "1107",
+        "assets/emblems/rinascita.webp"
       ],
       [
         "region-lahai-roi",
         "Лахай-Рой",
         "Lahai-Roi",
         "#92d2c3",
-        "1210"
+        "1210",
+        "assets/emblems/lahai-roi.webp"
       ],
       [
         "region-new-federation",
         "Новая Федерация",
         "New Federation",
         "#e09777",
-        "1512"
-      ],
-      [
-        "region-ashinohara",
-        "Асинохара",
-        "Ashinohara",
-        "#e3a8b7",
-        "1108"
+        "1512",
+        "assets/emblems/new-federation.webp"
       ],
       [
         "region-black-shores",
         "Чёрные берега",
         "The Black Shores",
         "#9a9ee4",
-        "1505"
+        "1505",
+        "assets/emblems/black-shores.webp"
       ],
       [
-        "region-fractsidus",
-        "Фракцидус",
-        "Fractsidus",
-        "#c06c85",
-        "1608"
-      ],
-      [
-        "region-night-city",
-        "Найт-Сити",
-        "Night City",
+        "region-other",
+        "Другое",
+        "Other",
         "#b0b8c2",
-        "1511"
+        "1108"
       ]
     ]
   },

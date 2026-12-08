@@ -106,7 +106,8 @@
       "sex": "Female",
       "art": {
         "local": "assets/splash/1110.webp",
-        "url": "https://pack.skowt.cc/asset/019fad97-047e-72a7-9736-63a73dca635e-preview.webp"
+        "url": "https://pack.skowt.cc/asset/019fad96-ab5e-778f-b505-6e1b72f2876a-preview.webp",
+        "page": "https://skowt.cc/a/m636YxCXA"
       },
       "icon": {
         "local": "assets/portraits/1110.webp",
@@ -586,7 +587,8 @@
       "sex": "Female",
       "art": {
         "local": "assets/splash/1505.webp",
-        "url": "https://pack.skowt.cc/asset/01a071a2-4533-739d-8202-74406bee0050-preview.webp"
+        "url": "https://pack.skowt.cc/asset/01a18c9f-6164-73a8-9947-5d6d33b0d8c7-preview.webp",
+        "page": "https://skowt.cc/a/xvAEYna9l"
       },
       "icon": {
         "local": "assets/portraits/1505.webp",
@@ -778,7 +780,8 @@
       "sex": "Female",
       "art": {
         "local": "assets/splash/1610.webp",
-        "url": "https://pack.skowt.cc/asset/01a1f3ac-5485-7489-a540-9641cfe80ecd-preview.webp"
+        "url": "https://pack.skowt.cc/asset/019f65ca-dcba-71a1-802f-482285e6916b-preview.webp",
+        "page": "https://skowt.cc/a/CnWaTrQjo"
       },
       "icon": {
         "local": "assets/portraits/1610.webp",
@@ -1219,9 +1222,6 @@
         "1301",
         "1512"
       ],
-      "ashinohara": [
-        "1108"
-      ],
       "black-shores": [
         "1203",
         "1208",
@@ -1231,10 +1231,9 @@
         "1603",
         "rover"
       ],
-      "fractsidus": [
-        "1608"
-      ],
-      "night-city": [
+      "other": [
+        "1108",
+        "1608",
         "1308",
         "1511"
       ]
@@ -1251,10 +1250,11 @@
     "notes": {
       "lily": "Federated Cities are grouped under New Federation at the project owner’s request.",
       "denia": "Grouped with Startorch Academy in Lahai-Roi. Fractsidus is crossed out in the profile.",
-      "nightCity": "The two Cyberpunk crossover characters share a Night City panel. Lucy’s game profile lists Lahai-Roi.",
+      "nightCity": "The two Cyberpunk crossover characters are associated with Night City. Lucy’s game profile lists Lahai-Roi.",
       "rover": "Grouped with the Black Shores, which Rover founded in the main story.",
       "jinzhou": "Mortefi and Verina are affiliated with Jinzhou. Hsin is affiliated with Mengzhou City Hall.",
-      "lahaiRoi": "Startorch Academy, Spacetrek Collective and the Roya Tribe share Lahai-Roi."
+      "lahaiRoi": "Startorch Academy, Spacetrek Collective and the Roya Tribe share Lahai-Roi.",
+      "other": "Ashinohara, Fractsidus and Night City share one collage panel. The original profile affiliations and countries are recorded above."
     }
   },
   "outfits": {
@@ -1265,100 +1265,133 @@
         "id": "exorcistic-adjuration",
         "en": "Exorcistic Adjuration",
         "ru": "Exorcistic Adjuration",
-        "art": "assets/outfits/1102-exorcistic-adjuration.webp",
+        "art": "assets/outfits/1102-exorcistic-adjuration.png",
         "page": "https://skowt.cc/a/6NFhdGNYH",
-        "url": "https://pack.skowt.cc/asset/01a07538-a2dc-7219-b2c2-e7d9fb28df20-preview.webp"
+        "suppliedArchive": "skins.zip",
+        "width": 2048,
+        "height": 2048
       },
       {
         "owner": "1107",
         "id": "splashing-summer",
         "en": "Splashing Summer",
         "ru": "Splashing Summer",
-        "art": "assets/outfits/1107-splashing-summer.webp",
+        "art": "assets/outfits/1107-splashing-summer.png",
         "page": "https://skowt.cc/a/G7eqNbzOj",
-        "url": "https://pack.skowt.cc/asset/01a221eb-f5ea-76ea-bc22-aa464e16ee50-preview.webp"
+        "suppliedArchive": "skins.zip",
+        "width": 4096,
+        "height": 3345
       },
       {
         "owner": "1108",
         "id": "lune-noire",
         "en": "Lune Noire",
         "ru": "Lune Noire",
-        "art": "assets/outfits/1108-lune-noire.webp",
+        "art": "assets/outfits/1108-lune-noire.png",
         "page": "https://skowt.cc/a/b3oj2VVs8",
-        "url": "https://pack.skowt.cc/asset/01a1e942-4028-75ed-80a9-43a61ab88060-preview.webp"
+        "suppliedArchive": "skins.zip",
+        "width": 2920,
+        "height": 2548
       },
       {
         "owner": "1205",
         "id": "laurel-nymph",
         "en": "Laurel Nymph",
         "ru": "Laurel Nymph",
-        "art": "assets/outfits/1205-laurel-nymph.webp",
+        "art": "assets/outfits/1205-laurel-nymph.png",
         "page": "https://skowt.cc/a/HJGLc22lj",
-        "url": "https://pack.skowt.cc/asset/01a071ae-d7ae-7430-bc95-dfb8f576075d-preview.webp"
+        "suppliedArchive": "skins.zip",
+        "width": 2048,
+        "height": 1667
       },
       {
         "owner": "1209",
         "id": "plush-dream",
         "en": "Plush Dream",
         "ru": "Plush Dream",
-        "art": "assets/outfits/1209-plush-dream.webp",
+        "art": "assets/outfits/1209-plush-dream.png",
         "page": "https://skowt.cc/a/iFTg0jW9A",
-        "url": "https://pack.skowt.cc/asset/01a1e968-229f-76bf-9a58-dbc8d4ba6183-preview.webp"
+        "suppliedArchive": "skins.zip",
+        "width": 3860,
+        "height": 4096
       },
       {
         "owner": "1304",
         "id": "peach-blossom",
         "en": "Peach Blossom",
         "ru": "Peach Blossom",
-        "art": "assets/outfits/1304-peach-blossom.webp",
+        "art": "assets/outfits/1304-peach-blossom.png",
         "page": "https://skowt.cc/a/Y4LFQtHYr",
-        "url": "https://pack.skowt.cc/asset/01a071ab-3a60-702e-a179-2255b071ba42-preview.webp"
+        "suppliedArchive": "skins.zip",
+        "width": 1614,
+        "height": 1600
       },
       {
         "owner": "rover-female",
         "id": "perpetual-spark",
         "en": "Perpetual Spark",
         "ru": "Perpetual Spark",
-        "art": "assets/outfits/rover-female-perpetual-spark.webp",
+        "art": "assets/outfits/rover-female-perpetual-spark.png",
         "page": "https://skowt.cc/a/UaHNvnuRD",
-        "url": "https://pack.skowt.cc/asset/01a1e95d-abb1-773b-ba26-bf0ad6cb41b6-preview.webp"
+        "suppliedArchive": "skins.zip",
+        "width": 2264,
+        "height": 3065
       },
       {
         "owner": "rover-male",
         "id": "perpetual-spark",
         "en": "Perpetual Spark",
         "ru": "Perpetual Spark",
-        "art": "assets/outfits/rover-male-perpetual-spark.webp",
+        "art": "assets/outfits/rover-male-perpetual-spark.png",
         "page": "https://skowt.cc/a/yLwRF99jx",
-        "url": "https://pack.skowt.cc/asset/01a1e95c-90f5-74ed-93f6-2302cd3e113f-preview.webp"
+        "suppliedArchive": "skins.zip",
+        "width": 2264,
+        "height": 3150
       },
       {
         "owner": "1507",
         "id": "downtown-repose",
         "en": "Downtown Repose",
         "ru": "Downtown Repose",
-        "art": "assets/outfits/1507-downtown-repose.webp",
+        "art": "assets/outfits/1507-downtown-repose.png",
         "page": "https://skowt.cc/a/P6mVRNRu4",
-        "url": "https://pack.skowt.cc/asset/01a1f37b-4455-764d-8046-2e3c51e1a178-preview.webp"
+        "suppliedArchive": "skins.zip",
+        "width": 4096,
+        "height": 3844
       },
       {
         "owner": "1508",
         "id": "peach-parfait",
         "en": "Peach Parfait",
         "ru": "Peach Parfait",
-        "art": "assets/outfits/1508-peach-parfait.webp",
+        "art": "assets/outfits/1508-peach-parfait.png",
         "page": "https://skowt.cc/a/cbdu0vUL1",
-        "url": "https://pack.skowt.cc/asset/01a1f350-b9bf-764c-8172-704dc59ff088-preview.webp"
+        "suppliedArchive": "skins.zip",
+        "width": 4096,
+        "height": 3517
       },
       {
         "owner": "1509",
         "id": "peppermint",
         "en": "Peppermint",
         "ru": "Peppermint",
-        "art": "assets/outfits/1509-peppermint.webp",
+        "art": "assets/outfits/1509-peppermint.png",
         "page": "https://skowt.cc/a/4llbVHtQO",
-        "url": "https://pack.skowt.cc/asset/01a1e968-4e55-7240-8fce-dcbfaaa79383-preview.webp"
+        "suppliedArchive": "skins.zip",
+        "width": 4096,
+        "height": 2767
       }
     ]
+  },
+  "emblems": {
+    "suppliedArchive": "emblems.zip",
+    "rinascitaAttachment": "Rinascita_Emblem.webp",
+    "assets": {
+      "huanglong": "huanglong.webp",
+      "lahai-roi": "lahai-roi.webp",
+      "new-federation": "new-federation.webp",
+      "black-shores": "black-shores.webp",
+      "rinascita": "rinascita.webp"
+    }
   }
 }
