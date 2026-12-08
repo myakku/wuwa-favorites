@@ -76,6 +76,14 @@ globalThis.WUWA_MODES = {
         "assets/emblems/huanglong.webp"
       ],
       [
+        "region-black-shores",
+        "Чёрные берега",
+        "The Black Shores",
+        "#9a9ee4",
+        "1505",
+        "assets/emblems/black-shores.webp"
+      ],
+      [
         "region-rinascita",
         "Ринашита",
         "Rinascita",
@@ -98,14 +106,6 @@ globalThis.WUWA_MODES = {
         "#e09777",
         "1512",
         "assets/emblems/new-federation.webp"
-      ],
-      [
-        "region-black-shores",
-        "Чёрные берега",
-        "The Black Shores",
-        "#9a9ee4",
-        "1505",
-        "assets/emblems/black-shores.webp"
       ],
       [
         "region-other",
