@@ -36,7 +36,8 @@ const layout = {margin:21,gap:12,top:21,footer:49,radius:31};
 const key = 'wuwa-favorites-v1';
 let saved;
 try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
-let lang = saved?.lang === 'en' ? 'en' : 'ru';
+let languagePreference = ['ru','en'].includes(saved?.lang) ? saved.lang : undefined;
+let lang = languagePreference ?? (/^ru(?:-|$)/i.test(navigator.language) ? 'ru' : 'en');
 const savedMode = saved?.mode;
 let mode = Object.hasOwn(modes,savedMode) ? savedMode : 'elements';
 const savedActive = saved?.activeByMode ?? {elements:saved?.active};
@@ -143,7 +144,7 @@ const matchName = value => value.toLocaleLowerCase().normalize('NFKC').replaceAl
 
 function persist() {
   try {
-    localStorage.setItem(key,JSON.stringify({lang,mode,active,activeByMode,selection,adjustments,outfitSelections,appearanceSelections}));
+    localStorage.setItem(key,JSON.stringify({lang:languagePreference,mode,active,activeByMode,selection,adjustments,outfitSelections,appearanceSelections}));
   } catch {}
 }
 function selectedAppearance(panel) {
@@ -648,7 +649,7 @@ $('clear').onclick=()=>{
 };
 document.querySelectorAll('[data-lang]').forEach(button=>{
   button.onclick=()=>{
-    lang=button.dataset.lang;
+    lang=languagePreference=button.dataset.lang;
     persist();
     localize();
   };
