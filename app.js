@@ -14,7 +14,7 @@ const copy = {
     selected:(n,total)=>'Выбрано ' + n + ' из ' + total, detail:(name,n)=>name + ' · ' + n + ' в каталоге',
     crop:'Настроить кадр', cropX:'Влево / вправо', cropY:'Вверх / вниз', cropZoom:'Масштаб', cropReset:'Вернуть автокадр',
     outfit:'Костюм', original:'Оригинал', appearance:'Внешность', male:'Мужская', female:'Женская',
-    preview:'Предпросмотр коллажа', blank:'СВОБОДНО'
+    preview:'Предпросмотр коллажа', blank:'СВОБОДНО', showNames:'Показывать имена персонажей'
   },
   en:{
     subtitle:'Build a collage of your favorite characters.', modeLabel:'Collage mode', categoryLabel:'Categories',
@@ -26,7 +26,7 @@ const copy = {
     selected:(n,total)=>n + ' of ' + total + ' selected', detail:(name,n)=>name + ' · ' + n + ' in the catalog',
     crop:'Adjust framing', cropX:'Left / right', cropY:'Up / down', cropZoom:'Zoom', cropReset:'Reset to auto',
     outfit:'Outfit', original:'Original', appearance:'Appearance', male:'Male', female:'Female',
-    preview:'Collage preview', blank:'EMPTY'
+    preview:'Collage preview', blank:'EMPTY', showNames:'Show character names'
   }
 };
 const $ = id => document.getElementById(id);
@@ -38,6 +38,7 @@ let saved;
 try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
 let languagePreference = ['ru','en'].includes(saved?.lang) ? saved.lang : undefined;
 let lang = languagePreference ?? (/^ru(?:-|$)/i.test(navigator.language) ? 'ru' : 'en');
+let showNames = saved?.showNames === true;
 const savedMode = saved?.mode;
 let mode = Object.hasOwn(modes,savedMode) ? savedMode : 'elements';
 const savedActive = saved?.activeByMode ?? {elements:saved?.active};
@@ -144,7 +145,7 @@ const matchName = value => value.toLocaleLowerCase().normalize('NFKC').replaceAl
 
 function persist() {
   try {
-    localStorage.setItem(key,JSON.stringify({lang:languagePreference,mode,active,activeByMode,selection,adjustments,outfitSelections,appearanceSelections}));
+    localStorage.setItem(key,JSON.stringify({lang:languagePreference,mode,active,activeByMode,selection,adjustments,outfitSelections,appearanceSelections,showNames}));
   } catch {}
 }
 function selectedAppearance(panel) {
@@ -435,10 +436,12 @@ function drawPanel(index, art, icon) {
   ctx.fillStyle = region ? '#f0f8f6' : '#edf6ff';
   ctx.fillText(label,centerX,labelY,labelWidth-14);
 
-  ctx.font = '600 '+(compact ? 20 : 24)+'px system-ui';
-  const name = characterName(character);
-  ctx.fillText(art ? name : character ? name+' · '+t().failed : t().blank,
-    centerX,y+height-(compact ? 24 : 36),width-24);
+  if (!art || showNames) {
+    ctx.font = '600 '+(compact ? 20 : 24)+'px system-ui';
+    const name = characterName(character);
+    const caption = art ? name : character ? (showNames ? name+' · ' : '')+t().failed : t().blank;
+    ctx.fillText(caption,centerX,y+height-(compact ? 24 : 36),width-24);
+  }
   ctx.restore();
 }
 function updateStatus() {
@@ -576,9 +579,10 @@ function localize() {
     subtitle:'subtitle','download-label':'download','picker-title':'picker','search-label':'search',
     clear:'clear',legal:'legal',
     'crop-x-label':'cropX','crop-y-label':'cropY','crop-zoom-label':'cropZoom','crop-reset':'cropReset',
-    'outfit-label':'outfit','appearance-label':'appearance'
+    'outfit-label':'outfit','appearance-label':'appearance','show-names-label':'showNames'
   })) $(id).textContent=t()[label];
   $('search').placeholder=t().search;
+  $('show-names').checked=showNames;
   $('elements').setAttribute('aria-label',t().categoryLabel);
   renderModes();
   canvas.setAttribute('aria-label',t().preview);
@@ -613,6 +617,11 @@ function loadBadge([,,,,,src]) {
   return src ? imageFrom(src).catch(()=>null) : null;
 }
 $('search').addEventListener('input',renderPicker);
+$('show-names').onchange=()=>{
+  showNames=$('show-names').checked;
+  persist();
+  paint();
+};
 for (const input of cropInputs) {
   input.addEventListener('input',()=>{
     if (!selection[active]) return;
