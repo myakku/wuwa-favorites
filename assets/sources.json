@@ -57,8 +57,9 @@
       "country": "Huanglong",
       "sex": "Female",
       "art": {
-        "local": "assets/splash/1106.png",
-        "url": "https://patchwiki.biligame.com/images/wutheringwaves/5/53/01of9issych47shs0fa79otxwlrh38i.png"
+        "local": "assets/splash/1106.webp",
+        "url": "https://patchwiki.biligame.com/images/wutheringwaves/5/53/01of9issych47shs0fa79otxwlrh38i.png",
+        "originalLocal": "assets/splash/1106.png"
       },
       "icon": {
         "local": "assets/portraits/1106.webp",
@@ -1265,121 +1266,132 @@
         "id": "exorcistic-adjuration",
         "en": "Exorcistic Adjuration",
         "ru": "Exorcistic Adjuration",
-        "art": "assets/outfits/1102-exorcistic-adjuration.png",
+        "art": "assets/outfits/1102-exorcistic-adjuration.webp",
         "page": "https://skowt.cc/a/6NFhdGNYH",
         "suppliedArchive": "skins.zip",
         "width": 2048,
-        "height": 2048
+        "height": 2048,
+        "originalLocal": "assets/outfits/1102-exorcistic-adjuration.png"
       },
       {
         "owner": "1107",
         "id": "splashing-summer",
         "en": "Splashing Summer",
         "ru": "Splashing Summer",
-        "art": "assets/outfits/1107-splashing-summer.png",
+        "art": "assets/outfits/1107-splashing-summer.webp",
         "page": "https://skowt.cc/a/G7eqNbzOj",
         "suppliedArchive": "skins.zip",
         "width": 4096,
-        "height": 3345
+        "height": 3345,
+        "originalLocal": "assets/outfits/1107-splashing-summer.png"
       },
       {
         "owner": "1108",
         "id": "lune-noire",
         "en": "Lune Noire",
         "ru": "Lune Noire",
-        "art": "assets/outfits/1108-lune-noire.png",
+        "art": "assets/outfits/1108-lune-noire.webp",
         "page": "https://skowt.cc/a/b3oj2VVs8",
         "suppliedArchive": "skins.zip",
         "width": 2920,
-        "height": 2548
+        "height": 2548,
+        "originalLocal": "assets/outfits/1108-lune-noire.png"
       },
       {
         "owner": "1205",
         "id": "laurel-nymph",
         "en": "Laurel Nymph",
         "ru": "Laurel Nymph",
-        "art": "assets/outfits/1205-laurel-nymph.png",
+        "art": "assets/outfits/1205-laurel-nymph.webp",
         "page": "https://skowt.cc/a/HJGLc22lj",
         "suppliedArchive": "skins.zip",
         "width": 2048,
-        "height": 1667
+        "height": 1667,
+        "originalLocal": "assets/outfits/1205-laurel-nymph.png"
       },
       {
         "owner": "1209",
         "id": "plush-dream",
         "en": "Plush Dream",
         "ru": "Plush Dream",
-        "art": "assets/outfits/1209-plush-dream.png",
+        "art": "assets/outfits/1209-plush-dream.webp",
         "page": "https://skowt.cc/a/iFTg0jW9A",
         "suppliedArchive": "skins.zip",
         "width": 3860,
-        "height": 4096
+        "height": 4096,
+        "originalLocal": "assets/outfits/1209-plush-dream.png"
       },
       {
         "owner": "1304",
         "id": "peach-blossom",
         "en": "Peach Blossom",
         "ru": "Peach Blossom",
-        "art": "assets/outfits/1304-peach-blossom.png",
+        "art": "assets/outfits/1304-peach-blossom.webp",
         "page": "https://skowt.cc/a/Y4LFQtHYr",
         "suppliedArchive": "skins.zip",
         "width": 1614,
-        "height": 1600
+        "height": 1600,
+        "originalLocal": "assets/outfits/1304-peach-blossom.png"
       },
       {
         "owner": "rover-female",
         "id": "perpetual-spark",
         "en": "Perpetual Spark",
         "ru": "Perpetual Spark",
-        "art": "assets/outfits/rover-female-perpetual-spark.png",
+        "art": "assets/outfits/rover-female-perpetual-spark.webp",
         "page": "https://skowt.cc/a/UaHNvnuRD",
         "suppliedArchive": "skins.zip",
         "width": 2264,
-        "height": 3065
+        "height": 3065,
+        "originalLocal": "assets/outfits/rover-female-perpetual-spark.png"
       },
       {
         "owner": "rover-male",
         "id": "perpetual-spark",
         "en": "Perpetual Spark",
         "ru": "Perpetual Spark",
-        "art": "assets/outfits/rover-male-perpetual-spark.png",
+        "art": "assets/outfits/rover-male-perpetual-spark.webp",
         "page": "https://skowt.cc/a/yLwRF99jx",
         "suppliedArchive": "skins.zip",
         "width": 2264,
-        "height": 3150
+        "height": 3150,
+        "originalLocal": "assets/outfits/rover-male-perpetual-spark.png"
       },
       {
         "owner": "1507",
         "id": "downtown-repose",
         "en": "Downtown Repose",
         "ru": "Downtown Repose",
-        "art": "assets/outfits/1507-downtown-repose.png",
+        "art": "assets/outfits/1507-downtown-repose.webp",
         "page": "https://skowt.cc/a/P6mVRNRu4",
         "suppliedArchive": "skins.zip",
         "width": 4096,
-        "height": 3844
+        "height": 3844,
+        "originalLocal": "assets/outfits/1507-downtown-repose.png"
       },
       {
         "owner": "1508",
         "id": "peach-parfait",
         "en": "Peach Parfait",
         "ru": "Peach Parfait",
-        "art": "assets/outfits/1508-peach-parfait.png",
+        "art": "assets/outfits/1508-peach-parfait.webp",
         "page": "https://skowt.cc/a/cbdu0vUL1",
         "suppliedArchive": "skins.zip",
         "width": 4096,
-        "height": 3517
+        "height": 3517,
+        "originalLocal": "assets/outfits/1508-peach-parfait.png"
       },
       {
         "owner": "1509",
         "id": "peppermint",
         "en": "Peppermint",
         "ru": "Peppermint",
-        "art": "assets/outfits/1509-peppermint.png",
+        "art": "assets/outfits/1509-peppermint.webp",
         "page": "https://skowt.cc/a/4llbVHtQO",
         "suppliedArchive": "skins.zip",
         "width": 4096,
-        "height": 2767
+        "height": 2767,
+        "originalLocal": "assets/outfits/1509-peppermint.png"
       }
     ]
   },
@@ -1392,6 +1404,143 @@
       "new-federation": "new-federation.webp",
       "black-shores": "black-shores.webp",
       "rinascita": "rinascita.webp"
+    }
+  },
+  "webpConversion": {
+    "quality": 95,
+    "assets": {
+      "assets/outfits/1102-exorcistic-adjuration.webp": {
+        "original": "assets/outfits/1102-exorcistic-adjuration.png",
+        "originalSha256": "d8747a5bcbe7d6fd4aba16f841876d2c3fa4944166cf50dfb9ec2b2c6836ba6b",
+        "originalBytes": 2709948,
+        "webpBytes": 635928,
+        "alphaPreserved": true,
+        "width": 2048,
+        "height": 2048,
+        "transparent": 2861967,
+        "partial": 237683
+      },
+      "assets/splash/1106.webp": {
+        "original": "assets/splash/1106.png",
+        "originalSha256": "c28534e96c79300af9a78db81e97f9ceadcf518a2b32b9e9745166349a7f83a7",
+        "originalBytes": 1102493,
+        "webpBytes": 261130,
+        "alphaPreserved": true,
+        "width": 1080,
+        "height": 1762,
+        "transparent": 1330118,
+        "partial": 17831
+      },
+      "assets/outfits/1107-splashing-summer.webp": {
+        "original": "assets/outfits/1107-splashing-summer.png",
+        "originalSha256": "0a56b23fcc4f19055a043a8fe7ecd6a81c219058c331abb0284950473bcb5ecd",
+        "originalBytes": 16330096,
+        "webpBytes": 2460644,
+        "alphaPreserved": true,
+        "width": 4096,
+        "height": 3345,
+        "transparent": 3644304,
+        "partial": 1221567
+      },
+      "assets/outfits/1108-lune-noire.webp": {
+        "original": "assets/outfits/1108-lune-noire.png",
+        "originalSha256": "fc09be8383aa4c952b41b021ad4365d5b1a844ad93b7aa1f1f6c0239983dea1f",
+        "originalBytes": 6873994,
+        "webpBytes": 1134918,
+        "alphaPreserved": true,
+        "width": 2920,
+        "height": 2548,
+        "transparent": 2984395,
+        "partial": 980786
+      },
+      "assets/outfits/1205-laurel-nymph.webp": {
+        "original": "assets/outfits/1205-laurel-nymph.png",
+        "originalSha256": "012f336fdb9757dd7844493c9dafa561f9da2163e39a4d5e43ed14b203487d91",
+        "originalBytes": 3596653,
+        "webpBytes": 637660,
+        "alphaPreserved": true,
+        "width": 2048,
+        "height": 1667,
+        "transparent": 1189090,
+        "partial": 391460
+      },
+      "assets/outfits/1209-plush-dream.webp": {
+        "original": "assets/outfits/1209-plush-dream.png",
+        "originalSha256": "9738279e97f2191a2d92111cdd6400f522b9acbe85b8b1d14fe103c9542adb90",
+        "originalBytes": 17504177,
+        "webpBytes": 2482690,
+        "alphaPreserved": true,
+        "width": 3860,
+        "height": 4096,
+        "transparent": 4248390,
+        "partial": 1245290
+      },
+      "assets/outfits/1304-peach-blossom.webp": {
+        "original": "assets/outfits/1304-peach-blossom.png",
+        "originalSha256": "b3d67383a24fb9b0353bd06b580875e48784ca233c22b0e253a4575b02d132ba",
+        "originalBytes": 3187173,
+        "webpBytes": 502076,
+        "alphaPreserved": true,
+        "width": 1614,
+        "height": 1600,
+        "transparent": 1048247,
+        "partial": 27049
+      },
+      "assets/outfits/rover-male-perpetual-spark.webp": {
+        "original": "assets/outfits/rover-male-perpetual-spark.png",
+        "originalSha256": "1a3efa9abd400804a52385ac79ea5d8ce35f7854f21ccd4b85b2fd569faf93a7",
+        "originalBytes": 5024044,
+        "webpBytes": 1191194,
+        "alphaPreserved": true,
+        "width": 2264,
+        "height": 3150,
+        "transparent": 4385638,
+        "partial": 773472
+      },
+      "assets/outfits/rover-female-perpetual-spark.webp": {
+        "original": "assets/outfits/rover-female-perpetual-spark.png",
+        "originalSha256": "810bcbbc433d61202377589aa401fce9a964b94ff800e4e82a29f37c7c1b7cdc",
+        "originalBytes": 5037253,
+        "webpBytes": 1157752,
+        "alphaPreserved": true,
+        "width": 2264,
+        "height": 3065,
+        "transparent": 4284149,
+        "partial": 792119
+      },
+      "assets/outfits/1507-downtown-repose.webp": {
+        "original": "assets/outfits/1507-downtown-repose.png",
+        "originalSha256": "a3f9b7473c0e526b4206b74ab63b67021ffde9cadbd8dacf3d457529dcf34200",
+        "originalBytes": 20212192,
+        "webpBytes": 2811220,
+        "alphaPreserved": true,
+        "width": 4096,
+        "height": 3844,
+        "transparent": 4787893,
+        "partial": 1152741
+      },
+      "assets/outfits/1508-peach-parfait.webp": {
+        "original": "assets/outfits/1508-peach-parfait.png",
+        "originalSha256": "d6a0db0ad18b21bc386a8f7bdade0510c72d8a1daba78ac260f4fa72469c1df6",
+        "originalBytes": 17548224,
+        "webpBytes": 2187846,
+        "alphaPreserved": true,
+        "width": 4096,
+        "height": 3517,
+        "transparent": 4018576,
+        "partial": 492264
+      },
+      "assets/outfits/1509-peppermint.webp": {
+        "original": "assets/outfits/1509-peppermint.png",
+        "originalSha256": "afa98abcd834038422bc1235933481057d3131869d66891cafc3264f0b6a2c57",
+        "originalBytes": 12499403,
+        "webpBytes": 2095670,
+        "alphaPreserved": true,
+        "width": 4096,
+        "height": 2767,
+        "transparent": 3887401,
+        "partial": 617709
+      }
     }
   }
 }
