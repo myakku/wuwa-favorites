@@ -32,6 +32,15 @@ const copy = {
 const $ = id => document.getElementById(id);
 const canvas = $('poster');
 const ctx = canvas.getContext('2d');
+const cardFontSample = [
+  ...catalog.flatMap(character=>[character.ru,character.en]),
+  ...Object.values(modes).flatMap(mode=>mode.panels.flatMap(panel=>[panel[1],panel[2]])),
+  ...Object.values(copy).flatMap(language=>[language.blank,language.failed])
+].filter(Boolean).join(' · ');
+let cardFont = 'system-ui';
+const cardFontReady = document.fonts.load('600 24px Geologica',cardFontSample).then(fonts=>{
+  if (fonts.length && fonts.every(font=>font.status==='loaded')) cardFont='Geologica, system-ui';
+}).catch(()=>{});
 const layout = {margin:21,gap:12,top:21,footer:49,radius:31};
 const key = 'wuwa-favorites-v1';
 let saved;
@@ -422,7 +431,7 @@ function drawPanel(index, art, icon) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   if (region || weapon) {
-    ctx.font = '650 '+(compact ? 19 : 22)+'px system-ui';
+    ctx.font = '600 '+(compact ? 19 : 22)+'px '+cardFont;
     const label = panelName(id);
     const labelWidth = Math.min(width-20,ctx.measureText(label).width+24);
     const labelY = region ? badgeY+101 : badgeY+(icon ? radius+36 : 0);
@@ -441,7 +450,7 @@ function drawPanel(index, art, icon) {
   ctx.fillStyle = region ? '#f0f8f6' : '#edf6ff';
 
   if (!art || showNames) {
-    ctx.font = '600 '+(compact ? 20 : 24)+'px system-ui';
+    ctx.font = '600 '+(compact ? 20 : 24)+'px '+cardFont;
     const name = characterName(character);
     const caption = art ? name : character ? (showNames ? name+' · ' : '')+t().failed : t().blank;
     ctx.fillText(caption,centerX,y+height-(compact ? 24 : 36),width-24);
@@ -458,6 +467,7 @@ async function paint() {
   const epoch = ++paintVersion;
   ready = false;
   updateStatus();
+  await cardFontReady;
   await Promise.all(panels().map(async panel => {
     const [id] = panel;
     const character = byId.get(selection[id]);
