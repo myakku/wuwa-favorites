@@ -387,7 +387,7 @@ function drawPanel(index, art, icon) {
   const fadeStart = y+height*.78;
   const shade = ctx.createLinearGradient(0,fadeStart,0,y+height);
   shade.addColorStop(0,'#0e0e1000');
-  shade.addColorStop(1,'#0e0e10cc');
+  shade.addColorStop(1,art && !showNames ? '#0e0e103d' : '#0e0e10cc');
   ctx.fillStyle = shade;
   ctx.fillRect(x,fadeStart,width,y+height-fadeStart);
 
