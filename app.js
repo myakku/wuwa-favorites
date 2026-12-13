@@ -419,22 +419,26 @@ function drawPanel(index, art, icon) {
     ctx.restore();
   }
 
-  ctx.font = '650 '+(compact ? 19 : 22)+'px system-ui';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  const label = panelName(id);
-  const labelWidth = Math.min(width-20,ctx.measureText(label).width+24);
-  const labelY = region ? badgeY+101 : badgeY+(icon ? radius+36 : 0);
-  ctx.fillStyle = '#17181bec';
-  if (region) {
-    ctx.fillRect(x+5,labelY-16,width-10,32);
-  } else {
-    ctx.beginPath();
-    ctx.roundRect(centerX-labelWidth/2,labelY-17,labelWidth,34,11);
-    ctx.fill();
+  if (region || weapon) {
+    ctx.font = '650 '+(compact ? 19 : 22)+'px system-ui';
+    const label = panelName(id);
+    const labelWidth = Math.min(width-20,ctx.measureText(label).width+24);
+    const labelY = region ? badgeY+101 : badgeY+(icon ? radius+36 : 0);
+    ctx.fillStyle = '#17181bec';
+    if (region) {
+      ctx.fillRect(x+5,labelY-16,width-10,32);
+    } else {
+      ctx.beginPath();
+      ctx.roundRect(centerX-labelWidth/2,labelY-17,labelWidth,34,11);
+      ctx.fill();
+    }
+    ctx.fillStyle = region ? '#f0f8f6' : '#edf6ff';
+    ctx.fillText(label,centerX,labelY,labelWidth-14);
   }
+
   ctx.fillStyle = region ? '#f0f8f6' : '#edf6ff';
-  ctx.fillText(label,centerX,labelY,labelWidth-14);
 
   if (!art || showNames) {
     ctx.font = '600 '+(compact ? 20 : 24)+'px system-ui';
